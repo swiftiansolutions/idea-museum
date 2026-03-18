@@ -1004,4 +1004,4 @@ The museum is not decoration - it is the architecturally correct description of 
 
 **Version:** 2.3  
 **Aligned with:** Idea Museum Protocol v2.3  
-**Related documents:** translation-key.md, Idea_Museum_Protocol.md
+**Related documents:** Idea_Museum_Protocol.md

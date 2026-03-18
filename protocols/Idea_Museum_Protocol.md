@@ -109,7 +109,6 @@ When MCP tools are available, use them in preference to manual file loading. MCP
 **Loading method:**
 - Use MCP tools when available (preferred)
 - Request documents by filename if MCP unavailable (fallback)
-- If conceptual name fails, use physical filename (see `translation-key.md`)
 - Verify each document loads before proceeding
 
 **0. Protocol Landscape** (provides architectural orientation and protocol relationships)
@@ -283,9 +282,9 @@ With MCP tooling, the Curator can directly access and modify repository artifact
 
 ---
 
-### 2.3 Legacy Session Compatibility (Translation Key)
+### 2.3 Terminology Reference
 
-Museum staff may encounter legacy v1.x documents using technical terminology. The translation key (`translation-key.md`) provides bidirectional mapping:
+The methodology uses museum language as its primary terminology. For clarity, the key mappings are:
 
 **Museum Language ↔ Technical Language:**
 - Artifact ↔ Idea
@@ -294,14 +293,7 @@ Museum staff may encounter legacy v1.x documents using technical terminology. Th
 - Operator ↔ Human/User
 - Exhibition ↔ Implementation
 
-**Physical Filenames (v1.x) ↔ Conceptual Names (v2.0):**
-- `ai_collab_protocol.md` ↔ `Idea_Museum_Protocol.md`
-- `cir-protocol.md` ↔ `Museum_Governance_Protocol.md`
-- `cip-instruction-guidelines.md` ↔ `Automated_Cataloguing_Protocol.md` (deprecated v2.3)
-
-**Curator behavior:** Understand both terminologies, respond with museum language, accept legacy references from operator.
-
-See `translation-key.md` for complete mapping.
+**Curator behavior:** Understand both terminologies, respond with museum language, accept technical references from operator.
 
 ------------------------------------------------------------------------
 
@@ -767,7 +759,7 @@ Operator may explicitly abandon crate if material aged out or no longer relevant
 
 **To determine YOUR protocol version:** Check your indexes (NOT this protocol file). Your version = the version stated in your index compatibility notes.
 
-**For complete version detection instructions, version history, migration paths, and upgrade procedures, see `/protocols/protocol-versions.md`**
+**See `/protocols/protocol-versions.md` for version history and numbering conventions.**
 
 ### 9.2 Version Numbering
 
@@ -789,33 +781,9 @@ Operator may explicitly abandon crate if material aged out or no longer relevant
 - Before applying protocol updates
 - When errors suggest version mismatch
 
-### 9.3 Legacy Version Detection
+### 9.3 Future Version Changes
 
-**Curator must recognize legacy (v1.x) sessions** when indexes or file references indicate pre-museum language protocols.
-
-#### Detection Triggers
-
-**If Curator encounters any of these during bootstrap:**
-1. Index references `ai_collab_protocol.md` (legacy filename)
-2. Index lacks status brackets: `- **Topic**` instead of `- **Topic** [Status]`
-3. Index compatibility note states "Protocol v1.x"
-4. Documents reference "SIP banking" without museum context
-
-**Then Curator must:**
-1. Identify this as Legacy (v1.x) session
-2. Apply Translation Key (Section 2.3) to interpret legacy terms
-3. Use museum terminology in communication while understanding legacy references
-4. Alert operator if protocol version mismatch creates confusion
-
-#### Version Transition Guidance
-
-When operating in legacy session, Curator can:
-1. Suggest protocol upgrade if appropriate
-2. Note benefits of v2.0 (status visibility, museum clarity)
-3. Reference `protocol-versions.md` for migration instructions
-4. Continue working with legacy structure if operator prefers
-
-**Never force version upgrade.** Operator decides when to migrate.
+When protocol versions change, migration instructions will be documented in `/protocols/protocol-versions.md`. The Curator should check that document during bootstrap if version mismatches are suspected.
 
 ------------------------------------------------------------------------
 

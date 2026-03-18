@@ -18,17 +18,14 @@ This manual serves as the museum's **operating charter** - the foundational docu
 - How the Trinity collaborates (roles, workflows, sessions)
 - How protocols evolve (versioning and compatibility)
 
-**Physical vs Conceptual Filenames:**
-
-During v2.0 transition, conceptual protocol names may not match physical filenames. The Translation Key (`translation-key.md`) provides bidirectional mapping. Curator behavior: attempt conceptual name first, fall back to physical filename if needed, use conceptual terminology in all communication.
+The methodology uses museum terminology as its primary language. Curator behavior: use conceptual terminology in all communication.
 
 ---
 
 ## Foundation Protocols
 
 ### **Idea Museum Protocol** (Core Operating Charter)
-**Conceptual Name:** Idea Museum Protocol  
-**Physical File:** `Idea_Museum_Protocol.md` (v2.3) / `ai_collab_protocol.md` (v1.x legacy)  
+**File:** `Idea_Museum_Protocol.md`
 **Version:** 2.3
 **Purpose:** Defines the core collaboration framework for the Trinity (Curator/Operator/Scribe) across tools and sessions.
 
@@ -44,15 +41,11 @@ During v2.0 transition, conceptual protocol names may not match physical filenam
 
 **Museum Context:** This is the constitutional document - establishes why the museum exists, how the neurodivergent team collaborates, and why the Scribe must record work to survive session closure.
 
-**Legacy Note:** v1.x sessions may reference `ai_collab_protocol.md`. Both filenames may coexist during transition.
-
 ---
 
 ### **Museum Governance Protocol** (Quality & Integrity Standards)
-**Conceptual Name:** Museum Governance Protocol  
-**Physical File:** `Museum_Governance_Protocol.md` (v2.3) / `cir-protocol.md` (v1.x legacy)  
-**Version:** 2.3  
-**Status:** Active  
+**File:** `Museum_Governance_Protocol.md`
+**Version:** 2.3
 **Purpose:** Defines governance and integrity standards for all repository operations.
 
 **What it governs:**
@@ -66,8 +59,6 @@ During v2.0 transition, conceptual protocol names may not match physical filenam
 
 **Relationship:** Governance authority. MCP Operations and Manual Operations implement CIR standards through different mechanisms (automated tooling vs human verification).
 
-**Legacy Note:** v1.x sessions may reference `cir-protocol.md`. CIR acronym preserved (technical weight).
-
 ---
 
 ## Worker Implementation Protocols
@@ -75,9 +66,8 @@ During v2.0 transition, conceptual protocol names may not match physical filenam
 These protocols define how the Scribe role executes - either through MCP infrastructure (Mode 1 automated) or manual human operations (Mode 3 fallback). Both achieve the same CIR governance standards.
 
 ### **Automated Cataloguing Protocol** (MCP Operations - Mode 1)
-**Conceptual Name:** Automated Cataloguing Protocol  
-**Physical File:** `Automated_Cataloguing_Protocol.md` (v2.3) / `cip-instruction-guidelines.md` (v1.x-v2.2 legacy, deprecated v2.3)  
-**Version:** 2.3  
+**File:** `Automated_Cataloguing_Protocol.md`
+**Version:** 2.3
 **Purpose:** Defines MCP (Model Context Protocol) operations for automated repository access.
 
 **What it defines:**
@@ -92,16 +82,11 @@ These protocols define how the Scribe role executes - either through MCP infrast
 
 **Relationship:** Worker implementation. Achieves CIR standards via MCP tooling. Primary execution path when MCP available.
 
-**v2.3 Breaking Change:** Mode 2 (CIP/Copilot Instruction Pattern) deprecated per Decision-028a. MCP-first architecture with Manual fallback only.
-
-**Legacy Note:** v1.x-v2.2 sessions may reference `cip-instruction-guidelines.md` (Copilot patterns). That approach is deprecated as of v2.3.
-
 ---
 
 ### **Manual Cataloguing Protocol** (Manual Operations - Mode 3)
-**Conceptual Name:** Manual Cataloguing Protocol  
-**Physical File:** `Manual_Cataloguing_Protocol.md` (v2.3) / `manual-editing-workflow.md` (v1.x legacy)  
-**Version:** 2.3  
+**File:** `Manual_Cataloguing_Protocol.md`
+**Version:** 2.3
 **Purpose:** Defines tool-agnostic manual workflow achieving same integrity guarantees as MCP operations.
 
 **What it defines:**
@@ -115,13 +100,11 @@ These protocols define how the Scribe role executes - either through MCP infrast
 
 **Relationship:** Worker implementation. Achieves SAME CIR standards as MCP operations through human verification instead of automated execution. Emergency fallback, not degraded pathway.
 
-**Legacy Note:** v1.x sessions may reference `manual-editing-workflow.md`.
-
 ---
 
 ### **Crate Unpacking Protocol** (Tangent Storage Operations)
-**Conceptual Name:** Crate Unpacking Protocol  
-**Physical File:** `Crate-Unpacking-Protocol.md`  
+**Name:**Crate Unpacking Protocol  
+**File:** `Crate-Unpacking-Protocol.md`  
 **Version:** 1.0  
 **Purpose:** Operational guidance for unpacking tangent crates through systematic Discovery and Disposition phases.
 
@@ -143,26 +126,7 @@ These protocols define how the Scribe role executes - either through MCP infrast
 
 ---
 
-## Deprecated Components
-
-### **CIP Instruction Guidelines** (Deprecated v2.3)
-**Physical File:** `cip-instruction-guidelines.md`  
-**Status:** DEPRECATED (as of Protocol v2.3)  
-**Superseded By:** MCP Operations (Automated_Cataloguing_Protocol.md)
-
-**Deprecation Rationale (Decision-028a):**
-- MCP provides deterministic operations without LLM instruction translation
-- Mode 2 required IT professional skills that excluded target audience
-- Solo-operator cannot maintain three execution paths
-- ~21KB documentation created token overhead and architectural noise
-
-**Historical Context:** v1.0-v2.2 used three-mode architecture (MCP → CIP → Manual). v2.3 simplifies to two-mode (MCP primary + Manual fallback).
-
-**For historical reference:** See git history for complete CIP pattern library, two-tier architecture, and validation results.
-
----
-
-## Conceptual Framework & Translation
+## Conceptual Framework
 
 ### **Museum Conceptual Model**
 **File:** `museum-conceptual-model.md`  
@@ -187,97 +151,21 @@ These protocols define how the Scribe role executes - either through MCP infrast
 
 ---
 
-### **Translation Key**
-**File:** `translation-key.md`  
-**Version:** 2.0  
-**Purpose:** Bidirectional terminology mapping between museum language and technical language.
-
-**What it provides:**
-- Core terminology mapping (Artifact ↔ Idea, Curator ↔ AI Orchestration, etc.)
-- Protocol filename mapping (conceptual ↔ physical)
-- Catalogue card type mapping (DRIP, Evaluation, Decision, Next-Actions)
-- Status value mapping (lifecycle states in both terminologies)
-- Staff role mapping (Curator-Methodologist ↔ Solution Architect mode)
-- Usage guidelines (when museum vs technical language)
-- Legacy detection patterns (v1.x session recognition)
-- Deprecation notes (CIP → MCP transition as of v2.3)
-
-**Museum Context:** Enables permanent coexistence of museum and technical terminology. Curator uses this to understand both operator's technical references and legacy v1.x documents while responding with museum language.
-
-**Critical Note:** Translation key is permanent infrastructure, not temporary migration tool.
-
----
-
 ## Supporting Documentation
 
 ### **Protocol Version History**
-**File:** `protocol-versions.md`  
-**Purpose:** Documents all protocol versions, breaking changes, and migration paths.
-
-**What it documents:**
-- Current version determination (check indexes, not protocol files)
-- Sequential upgrade requirements (cannot skip versions)
-- Complete version history (chronological)
-- Migration instructions for each version transition
-- Breaking changes documentation
-- Upgrade paths
-
-**Critical Rule:** Versions must be applied sequentially. Jumping from v1.1 → v2.3 requires following migration instructions step by step.
-
-**Museum Context:** As the museum evolves (protocols change), this document ensures operators can safely upgrade without losing work or breaking existing catalogue cards.
-
-**For version detection instructions and migration procedures, see `protocol-versions.md`**
+**File:** `protocol-versions.md`
+**Purpose:** Documents current protocol versions and version numbering conventions. Future version changes and migration instructions will be recorded here.
 
 ---
 
-## Version Compatibility
+## Version Compatibility Notes
 
-**Current Protocol Versions:**
-- Idea Museum Protocol: v2.3
-- Museum Governance (CIR): v2.3
-- Automated Cataloguing (MCP): v2.3
-- Manual Cataloguing: v2.3
-- Museum Conceptual Model: v2.1
-- Translation Key: v2.0
+This is the initial public release at v2.3. All protocols, templates, and the conceptual model are aligned at this version. Future version changes will be documented in `protocol-versions.md`.
 
-**Version Detection:**
-To determine YOUR protocol version, check your **indexes** (not protocol files). Open `/docs/topic-index.md` and look for "Protocol Compatibility" note at bottom. Your version = the version stated in your index.
+**Terminology:** The methodology uses museum language as its primary terminology. See Section 2.3 of the Idea Museum Protocol for key terminology mappings.
 
-**Why check indexes?** Protocol files are instructions (replaceable). Indexes contain your catalogued artifacts (data with structure requirements). Version compatibility ensures your catalogue card structure matches protocol expectations.
-
-**For complete migration instructions, see `/protocols/protocol-versions.md`**
-
----
-
-## Legacy Session Compatibility
-
-**v1.x Detection Triggers:**
-
-If Curator encounters any of these during bootstrap:
-1. Index references `ai_collab_protocol.md` (not `Idea_Museum_Protocol.md`)
-2. Index references `cir-protocol.md` (not `Museum_Governance_Protocol.md`)
-3. Index lacks status brackets: `- **Topic**` instead of `- **Topic** [Status]`
-4. Index compatibility note states "Protocol v1.x"
-
-**Then Curator must:**
-1. Identify this as Legacy (v1.x) session
-2. Apply Translation Key to interpret legacy terms
-3. Use museum terminology in communication while understanding legacy references
-4. Alert operator if protocol version mismatch creates confusion
-
-**v2.0-v2.2 Detection Triggers:**
-
-If Curator encounters references to:
-- "Mode 2" or "CIP" or "Copilot Instruction Pattern"
-- Three-mode architecture (MCP → CIP → Manual)
-- `cip-instruction-guidelines.md` as active protocol
-
-**Then Curator must:**
-1. Recognize this as v2.0-v2.2 session (pre-deprecation)
-2. Work with existing structure (don't force upgrade)
-3. Note that v2.3 simplifies to two-mode architecture if operator asks
-
-**Coexistence:** Museum and technical language coexist permanently through Translation Key. Legacy documents remain valid, no forced migration required.
+**Terminology:** The methodology uses museum language as its primary terminology. See Section 2.3 of the Idea Museum Protocol for key terminology mappings.
 
 ---
 

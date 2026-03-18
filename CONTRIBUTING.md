@@ -12,4 +12,4 @@ Issues are read and considered. Not all suggestions will result in changes — s
 
 ## Adaptations
 
-You are free to adapt the methodology for your own use under the terms of the [licence](LICENSE) (CC-BY-NC-SA 4.0). If you publish an adaptation, the ShareAlike clause requires it to carry the same licence terms. The standard remains this repository.
+You are free to adapt the methodology for your own use under the terms of the [licence](LICENSE.md) (CC-BY-NC-SA 4.0). If you publish an adaptation, the ShareAlike clause requires it to carry the same licence terms. The standard remains this repository.

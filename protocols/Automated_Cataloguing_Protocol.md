@@ -112,11 +112,9 @@ MCP operations implement CIR standards from `Museum_Governance_Protocol.md`:
 
 ---
 
-## Deprecated Components
+## Architecture Note
 
-**Mode 2 (CIP - Copilot Instruction Pattern):** Deprecated as of Protocol v2.3 per Decision-028a.
-
-See `cip-instruction-guidelines.md` for deprecation notice and historical reference.
+This protocol defines the two-mode architecture: MCP Operations (Mode 1, primary) and Manual Operations (Mode 3, fallback). Earlier versions included a third mode (CIP/Copilot Instruction Pattern) which was deprecated at v2.3 in favour of MCP-first architecture.
 
 ---
 

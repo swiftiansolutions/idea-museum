@@ -29,7 +29,7 @@ It was built for people who:
 
 ```
 idea-museum/
-├── LICENSE
+├── LICENSE.md
 ├── README.md
 ├── CONTRIBUTING.md
 ├── conceptual-model/
@@ -67,9 +67,9 @@ The MCP server is currently in closed beta. When published, it will be available
 
 ## Licence
 
-This work is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA 4.0)](LICENSE).
+This work is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA 4.0)](LICENSE.md).
 
-**In plain language:** You can freely use, adapt, and share this methodology for personal and non-commercial purposes, as long as you provide attribution and share any adaptations under the same terms. See the [LICENSE](LICENSE) file for full legal text.
+**In plain language:** You can freely use, adapt, and share this methodology for personal and non-commercial purposes, as long as you provide attribution and share any adaptations under the same terms. See the [LICENSE](LICENSE.md) file for full legal text.
 
 ## About
 
