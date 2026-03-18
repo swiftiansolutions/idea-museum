@@ -71,6 +71,17 @@ This work is licensed under [Creative Commons Attribution-NonCommercial-ShareAli
 
 **In plain language:** You can freely use, adapt, and share this methodology for personal and non-commercial purposes, as long as you provide attribution and share any adaptations under the same terms. See the [LICENSE](LICENSE.md) file for full legal text.
 
+## Project Status
+
+This repository is publicly published to establish prior art and enable visibility of the Idea Museum methodology.
+
+It is currently in a **closed-beta, owner-led stewardship phase**.
+
+- Feedback, discussion, and critique are welcome via issues.
+- Direct code or content contributions are intentionally restricted while the framework stabilises.
+
+This ensures coherence of the methodology before broader collaboration is opened.
+
 ## About
 
 The Idea Museum methodology is created and maintained by Andrew Rose at (https://github.com/swiftiansolutions). It emerged from practical experience building human-AI collaboration workflows for complex, multi-session idea exploration — and from the recognition that AI amnesia (loss of context between sessions) is not a bug to work around, but an architectural constraint to design for.
