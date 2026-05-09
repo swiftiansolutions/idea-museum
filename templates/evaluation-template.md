@@ -1,21 +1,10 @@
 ---
-id: evaluation-[topicID]
-topic: [topic-slug]
-evaluation_type: [type]
-status: "[Pending | In Progress | Complete | Superseded]"
-date: "YYYY-MM-DD"
-operator: "[Name]"
+template_id: eval
+card_type: evaluation
+template_version: 1.0.0
 ---
 
-# Evaluation-[TopicID]: [Topic Title]
-
-**Status:** [Pending | In Progress | Complete | Superseded]  
-**Operator:** [Name]  
-**Date:** YYYY-MM-DD  
-**Topic ID:** ###  
-**Evaluation Type:** [Type]  
-**Related DRIP:** `drip-[topicID]-[slug].md`  
-**Related Decision:** [null | `decision-[topicID]-[slug].md`]
+# Evaluation-[{{card_id}}:]: [{{title}}]
 
 ---
 
@@ -630,6 +619,6 @@ The examination methodology (how you collect evidence) adapts to your needs. The
 
 ---
 
-**Template Version:** 2.0 (Museum Language)  
+**Template Version:** {{template_version}}
 **Aligned With:** Idea Museum Protocol v2.0, Museum Conceptual Model v2.0  
 **Breaking Change:** Redesigned for universal evidence collection with flexible examination structures

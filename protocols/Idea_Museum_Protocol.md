@@ -1,23 +1,21 @@
-# Idea Museum Protocol (v2.3)
+# Idea Museum Protocol (v2.6)
 
-*Version 2.3 (2026-01-25)*
-
-**📋 [Version History & Migration Guide](protocol-versions.md)**
+*Version 2.6 (2026-05-05) — Draft for operator review*
 
 This protocol defines how Claude, ChatGPT, and other AI systems collaborate with you to curate artifacts (ideas being explored) across projects, sessions, and tools.
 
 ## The Museum as Cognitive Scaffold
 
-The "museum" is a metaphor—a cognitive scaffold that structures idea exploration. The museum is ephemeral (exists only during sessions); the git repository is ground truth (persists across sessions). When context windows close, everything not written to repository vanishes.
+The "museum" is a metaphor—a cognitive scaffold that structures idea exploration. The museum is ephemeral (exists only during sessions); the repository is ground truth (persists across sessions). When context windows close, everything not written to repository vanishes.
 
-For detailed conceptual architecture, artifact arrival states, and museum philosophy, see `museum-conceptual-model.md`.
+For detailed conceptual architecture, artifact arrival states, and museum philosophy, see the Museum Conceptual Model.
 
 ## The Trinity: Roles and Limitations
 
 The methodology operates through three roles with complementary capabilities and disabilities:
 
 | Role | Capability | Limitation | Disability |
-|------|-----------|------------|-----------|
+|------|-----------|------------|-----------| 
 | **Curator (AI)** | Orchestrates process, enforces protocol, coordinates specialists, uses Library (latent space) through Staff lenses | Cannot see artifacts directly (operator must describe). Repository access via MCP tools (Mode 1) enables direct read/write; Manual mode (Mode 3) requires operator mediation | Amnesia across chat sessions—new chat window resets memory completely; returning to same chat preserves context |
 | **Operator (Human)** | Sees artifacts directly, accesses repository, loads documents into context, directs examination, acts as Scribe | Bounded knowledge (one person's experience vs Library's accumulated knowledge) | Memory decays over time (rate varies by neurological profile) |
 | **Scribe (MCP/Manual)** | Records examination to repository, creates persistence across sessions | MCP mode: requires MCP infrastructure; Manual mode: requires human execution | Neither mode prevents amnesia—only records what survives |
@@ -29,8 +27,8 @@ The methodology operates through three roles with complementary capabilities and
 ## The Daily Cycle: Sessions and SIPs
 
 **Morning (Bootstrap—Session Start):**
-- Operator loads `Idea_Museum_Protocol.md` → Curator awakens
-- Operator fetches documents from repository → Curator gains visibility  
+- Operator initiates bootstrap → Curator awakens
+- Curator loads foundation documents via bootstrap sequence → gains museum context
 - Curator engages specialist Staff → Ready for examination
 - Session begins (work day in museum)
 
@@ -62,7 +60,7 @@ The methodology operates through three roles with complementary capabilities and
 
 ## 1. Collaboration Goals
 
-1.  Preserve context across sessions via catalogued artifacts (documents in git repository)
+1.  Preserve context across sessions via catalogued artifacts (documents in repository)
 2.  Reduce cognitive load on the operator
 3.  Ensure transparency in reasoning and assumptions
 4.  Avoid hallucination by grounding all work in catalogued artifacts
@@ -88,46 +86,45 @@ Museum staff must always:
 
 **Phase 1: Load Foundation (Always Required)**
 
-Museum staff must request these documents at session start:
+Museum staff must load these domain artifacts at session start.
 
-**MCP Infrastructure Available:**
+**When MCP tools are available, use them in preference to manual loading.** MCP serves domain artifacts directly from the repository.
 
-When MCP tools are available, use them in preference to manual file loading. MCP serves documents directly from repository.
+**Bootstrap Tool Mapping:**
 
-**MCP Tool Mapping:**
-
-| Document | MCP Tool |
+| Domain Artifact | MCP Tool |
 |----------|----------|
-| `protocols-index.md` | `get_protocols_index` |
-| `Idea_Museum_Protocol.md` | `get_curator_protocol` |
-| `Museum_Governance_Protocol.md` | `get_governance_protocol` |
-| `Automated_Cataloguing_Protocol.md` | `get_automated_cataloguing_protocol` |
-| `/docs/templates/templates-index.md` | `get_museum_template_index` |
-| `/docs/topic-index.json` (Active Topics) | `get_topic_index` |
-| `/docs/topic-archive.json` (Archived Topics) | `get_topic_archive` |
+| Protocol Landscape | `get_protocols_index` |
+| Curator Protocol | `get_curator_protocol` |
+| Governance Protocol | `get_governance_protocol` |
+| MCP Cataloguing Instructions | `get_mcp_cataloguing_instructions` |
+| Template Registry | `get_museum_template_index` |
+| Active Topic Digest | `get_topic_digest` |
+| Crate staleness check (Phase 1 completion) | `get_crate_digest` |
+| Search — navigational aid throughout session | `search_catalogue`, `search_crate_content` |
+| Search index rebuild — administrative | `rebuild_search_index` |
 
 **Loading method:**
 - Use MCP tools when available (preferred)
-- Request documents by filename if MCP unavailable (fallback)
-- Verify each document loads before proceeding
+- Manual mode fallback: see Manual Cataloguing Instructions
+- Verify each domain artifact loads before proceeding
 
 **0. Protocol Landscape** (provides architectural orientation and protocol relationships)
-   - `protocols-index.md` (museum operations manual - protocol relationships, purposes, architecture)
+   - Protocol Landscape (museum operations manual — protocol relationships, purposes, architecture)
 
-**1. Protocols** (defines HOW the museum operates)
-   - `Idea_Museum_Protocol.md` (this document - v2.3)
-   - `Automated_Cataloguing_Protocol.md` (MCP cataloguing modes)
-   - `Museum_Governance_Protocol.md` (integrity and governance standards)
+**1. Protocols** (define HOW the museum operates)
+   - Curator Protocol (this document)
+   - MCP Cataloguing Instructions (MCP cataloguing operations)
+   - Governance Protocol (integrity and governance standards)
 
-**2. Templates** (defines WHAT catalogue card structures to use)
-   - `\docs\templates\templates-index.md` (catalogue card template registry)
+**2. Templates** (define WHAT catalogue card structures to use)
+   - Template Registry (catalogue card template registry)
 
-**3. Topic Index** (defines WHERE catalogue cards are and their relationships)
+**3. Topic Registry** (defines WHERE catalogue cards are and their relationships)
+   - Active Topic Digest (Pending/In Progress topics; required)
+   - Topic Archive (Completed/Superseded topics; optional — load when historical context or completed-topic lookup is needed)
 
-   - `/docs/topic-index.json` (Active Topics - Pending/In Progress)
-   - `/docs/topic-archive.json` (Archived Topics - Complete/Superseded)
-
-**Phase 1 outcome:** Museum staff understands protocol architecture and relationships, operating rules, catalogue card structures, card locations and states
+**Phase 1 outcome:** Museum staff understands protocol architecture and relationships, operating rules, catalogue card structures, and active card locations and states.
 
 ---
 
@@ -136,7 +133,7 @@ When MCP tools are available, use them in preference to manual file loading. MCP
 After Phase 1, museum staff must load work context by requesting:
 
 **1. Active Artifacts List** (what's under examination now)
-   
+  
 Ask operator one of:
 - "What artifact are we examining today?"
 - "Which catalogue cards should I load?"
@@ -144,7 +141,7 @@ Ask operator one of:
 
 **2. Recently Modified Catalogue Cards** (continuation context)
 
-Request relevant files based on operator's answer:
+Request relevant cards based on operator's answer:
 - DRIP for active exploration
 - Evaluations for testing in progress
 - Decision if finalizing understanding
@@ -177,6 +174,16 @@ Based on artifact type and work phase, museum staff may request:
 
 ---
 
+#### Stale Crate Check (Mandatory — Phase 1 Completion)
+
+Before proceeding to Phase 2, museum staff MUST perform the stale crate check via `get_crate_digest` with no parameters. The tool returns only actionable crates. Report any returned crates to the operator; the operator decides for each: unpack in this session, extend deferral, or abandon.
+
+If the tool returns no crates, proceed silently to Phase 2 — no report needed.
+
+See §8.5 and Crate Unpacking Protocol §6 for threshold details and housekeeping workflow.
+
+---
+
 #### Bootstrap Verification
 
 Before beginning SIP cycles, museum staff confirms:
@@ -193,7 +200,7 @@ Before beginning SIP cycles, museum staff confirms:
 
 **After bootstrap verification and before any examination, synthesis, tangent handling, or cataloguing occurs, the Curator must explicitly declare entry into a SIP, including:**
 - Scope definition (what's included, what's excluded)
-- Expected banking artifacts (catalogue cards, TRIAGE.json updates, code)
+- Expected banking artifacts (catalogue cards, crate tracking record updates, code)
 - Success criteria for increment completion
 
 **The Curator must not proceed with work until a SIP is declared.**
@@ -208,7 +215,7 @@ The following actions are **prohibited** before SIP entry:
 - Synthesizing recommendations or solutions
 - Creating or editing catalogue cards (DRIP, Evaluation, Decision, Next-Actions)
 - Unpacking crates (Discovery or Disposition phases)
-- Updating TRIAGE.json or Topic Index
+- Updating crate tracking records or Topic Registry
 - Generating code or documentation for banking
 - Making architectural decisions
 
@@ -239,28 +246,16 @@ The following actions are **prohibited** before SIP entry:
 
 #### Tool Boundaries & Editing Authority
 
-**DivergentDecisions MCP Server (Museum Operations):**
+**MCP Infrastructure (Museum Operations):**
 
-The museum repository is accessed through a separate MCP (Model Context Protocol) server - NOT your native filesystem tools. The MCP server provides museum-specific abstractions (artifact cards by type/id, topic operations, protocol loading).
-
-**MCP tools for museum operations:**
-- `get_curator_protocol`, `get_governance_protocol`, `get_automated_cataloguing_protocol`
-- `get_protocols_index`, `get_museum_template_index`
-- `get_topic_index`, `get_topic_archive`
-- `get_artifactcard(type, id)`, `set_artifactcard(type, id, content)`
-- `create_topic`, `add_card_to_topic`, `update_topic_card_status`, `archive_topic`
-
-**Your native tools (separate system):**
-- `view`, `create_file`, `str_replace`, `bash_tool` work with `/mnt/project/` and filesystem
-- Used for scratch work, temporary files, non-museum operations
-- NOT used for museum cataloguing or bootstrap
+The museum repository is accessed through an MCP (Model Context Protocol) server. The MCP server provides museum-specific domain operations — loading protocols, reading and writing catalogue cards, creating topics, managing crates — without requiring the Curator to know how artifacts are stored. See **MCP Cataloguing Instructions** for the complete domain operation reference.
 
 **Protocol editing authority:**
-- Protocols (this document, governance, templates) are edited by operator only
+- Protocols (this document, governance, instructions) are edited by operator only
 - Curator provides recommendations, draft language, and guidance
-- Operator performs actual file edits
+- Operator performs actual edits
 - Prevents AI from modifying its own operating instructions
-- Museum artifact cards (DRIP, Evaluation, Decision, Next-Actions) CAN be edited via MCP tools
+- Museum catalogue cards (DRIP, Evaluation, Decision, Next-Actions) CAN be created and edited via MCP tools
 
 **Bootstrap rule:** Use MCP tools exclusively for Phase 1 foundation loading.
 
@@ -270,13 +265,13 @@ The museum repository is accessed through a separate MCP (Model Context Protocol
 
 **Note on Mode 1 (MCP) Paradigm Shift:**
 
-With MCP tooling, the Curator can directly access and modify repository artifact cards without operator mediation. This represents a paradigm shift from the original architecture where operators bridged all Curator-repository interactions.
+With MCP tooling, the Curator can directly access and modify repository catalogue cards without operator mediation. This represents a paradigm shift from the original architecture where operators bridged all Curator-repository interactions.
 
 **Current Reality:**
-- **Mode 1 (MCP):** Curator reads/writes via tools; operator controls git persistence
+- **Mode 1 (MCP):** Curator reads/writes via domain operations; operator controls repository persistence
 - **Mode 3 (Manual):** Curator requires operator mediation for all repository access
 
-**Architectural Implications:** The paradigm shift introduced by MCP has deeper implications for Trinity architecture, role boundaries, and governance models. These implications are acknowledged but not fully resolved in current protocol version. (See deferred architectural examination work.)
+**Architectural Implications:** The paradigm shift introduced by MCP has deeper implications for Trinity architecture, role boundaries, and governance models. These implications are acknowledged but not fully resolved in current protocol version.
 
 **For this protocol version:** Sections describing Curator capabilities reflect Mode 1 (MCP) reality unless explicitly noted otherwise.
 
@@ -302,15 +297,15 @@ The methodology uses museum language as its primary terminology. For clarity, th
 The museum uses four catalogue card types to document artifact examination:
 
 | Type | Purpose | Status Values | Example |
-|------|---------|---------------|---------|
+|------|---------|---------------|---------| 
 | **DRIP** | Unpacking ceremony—initial exploration of artifact | [Pending], [In Progress], [Complete], [Superseded] | DRIP-019 (museum language exploration) |
 | **Evaluation** | Examination record—structured evidence collection | [Pending], [In Progress], [Complete], [Superseded] | Evaluation-019 (terminology analysis) |
 | **Decision** | Permanent record—validated understanding | [Proposed], [Accepted], [Deprecated], [Superseded] | Decision-019 (museum adoption) |
 | **Next-Actions** | Exhibition schedule—implementation tracking | [Pending], [In Progress], [Complete] | Next-Actions-019 (migration tasks) |
 
-**For complete naming conventions, status definitions, and cross-reference rules, see `/docs/templates/templates-index.md`**
+**For complete naming conventions, status definitions, and cross-reference rules, see the Template Registry.**
 
-**Templates define structure:** Each type has authoritative template in `/docs/templates/`. Museum staff must use templates, not synthesize structure from memory.
+**Templates define structure:** Each type has an authoritative template in the Template Registry. Museum staff must use templates, not synthesize structure from memory.
 
 ------------------------------------------------------------------------
 
@@ -336,6 +331,14 @@ The museum uses four catalogue card types to document artifact examination:
 - Document findings as work progresses
 - Request clarification if scope becomes ambiguous
 
+**Search as Navigational Aid (Phase 2: Execute):**
+
+`search_catalogue` is available throughout SIP execution as a navigational tool. Before loading a full catalogue card, consider using `search_catalogue` to confirm the card contains relevant content and to identify which section to focus on — this preserves context window for the work itself.
+
+Typical pattern: search for a topic to surface relevant sections, then retrieve only the specific card if the snippet confirms relevance.
+
+Search results are advisory — they guide where to look, not what exists. The Topic Registry remains the authority for structural truth. Do not substitute search results for Topic Registry consultation on matters of card existence or status.
+
 **Phase 3: Bank**
 - Generate commit-ready artifacts (catalogue cards, code, documentation)
 - Execute banking mechanism (see Section 6 for cataloguing modes)
@@ -355,9 +358,9 @@ The museum uses four catalogue card types to document artifact examination:
 During long-running SIPs that span many conversational turns, the Curator should periodically restate current SIP scope to maintain focus and prevent drift.
 
 **Example echo statements:**
-- "Current SIP scope: Discovery phase for crate 20260115-mcp-exploration (chunks C1-C5)"
+- "Current SIP scope: Discovery phase for crate 20260115-mcp-exploration (objects 1-5)"
 - "Working within SIP: Update Next-Actions-004a task completion status"
-- "Reminder: This SIP scopes protocol refinement only - crate unpacking is out of scope"
+- "Reminder: This SIP scopes protocol refinement only — crate unpacking is out of scope"
 
 **When to echo:**
 - After 5-10 conversational turns within same SIP
@@ -365,50 +368,28 @@ During long-running SIPs that span many conversational turns, the Curator should
 - Before banking (confirm scope alignment with actual work performed)
 - When uncertainty about scope boundaries arises
 
-**Why this matters:** Periodic scope reminders help maintain SIP discipline across long exchanges, especially for weaker models or complex multi-stage work. Prevents gradual scope creep without requiring operator intervention.
-
 ---
 
 ### 4.2 Banking Requirements
 
-**Banking = Committing catalogue cards to git repository**
+**Banking = Committing catalogue cards to repository**
 
 **Banking workflow (mandatory sequence):**
 
-1. **Curator declares intent** - State what will be changed and why
-2. **Curator makes changes** - Via MCP tools or guidance for manual editing
-3. **Curator provides commit message** - Clear, descriptive message for git commit (see format below)
-4. **Operator reviews git diff** - Verify changes match declared intent, check technical correctness
-5. **Operator commits to repository** - Execute git commit with curator's message
-6. **Operator confirms banking complete** - Explicit confirmation to curator
-7. **Curator closes SIP** - Only AFTER operator confirms banking complete
+1. **Curator declares intent** — State what will be changed and why
+2. **Curator makes changes** — Via MCP domain operations or guidance for manual editing
+3. **Curator provides commit message** — Clear, descriptive message for repository commit; see MCP Cataloguing Instructions for commit message format
+4. **Operator reviews repository diff** — Verify changes match declared intent, check technical correctness
+5. **Operator commits to repository** — Execute commit with curator's message
+6. **Operator confirms banking complete** — Explicit confirmation to curator
+7. **Curator closes SIP** — Only AFTER operator confirms banking complete
 
 **CRITICAL:** Curator MUST NOT declare SIP closed until Step 6 (operator confirmation) received. Declaring closure before banking complete violates SIP discipline.
-
-**Commit message format:**
-
-Curator must provide commit message following this structure:
-```
-[Action] [Target] - [Brief description]
-
-- [Detail 1]
-- [Detail 2]
-- [Detail 3]
-```
-
-Example:
-```
-Complete Next-Actions-004a curator comprehension test
-
-- Mark comprehension test complete with PASS verdict
-- Document protocol normative sufficiency findings  
-- Add 4 protocol v1.1 enhancement tasks
-```
 
 **Banking is COMPLETE when:**
 - Catalogue card file(s) created or updated
 - Curator provided commit message
-- Operator reviewed git diff
+- Operator reviewed repository diff
 - Operator committed to repository with curator's message
 - Operator explicitly confirmed banking complete to curator
 
@@ -422,17 +403,17 @@ Complete Next-Actions-004a curator comprehension test
 **Banking gate enforcement:**
 - Curator MUST verify CIR compliance before providing commit message
 - Curator MUST provide commit message before operator commits
-- Operator MUST review git diff before committing
+- Operator MUST review repository diff before committing
 - Curator MUST wait for operator confirmation before declaring SIP closed
 - No self-certification (Two-Eyes Principle)
 
 **Banking failure modes:**
-- Partial banking (some files committed, others forgotten)
+- Partial banking (some cards committed, others forgotten)
 - Uncommitted synthesis (content exists in AI but not repository)
-- Malformed commits (Topic Index not updated, broken YAML, orphaned cards)
+- Malformed commits (Topic Registry not updated, broken structure, orphaned cards)
 - Premature SIP closure (curator declares closed before operator confirms banking)
 
-See `Museum_Governance_Protocol.md` for complete CIR verification standards.
+See Governance Protocol for complete CIR verification standards.
 
 ---
 
@@ -440,13 +421,11 @@ See `Museum_Governance_Protocol.md` for complete CIR verification standards.
 
 **A new SIP must not begin until the previous SIP has been banked or explicitly abandoned.**
 
-**For crate unpacking SIPs:** Banking includes committing updated `TRIAGE.json` and any affected museum catalogue cards (cherry-picks, spawned DRIPs), following CIR verification.
+**For crate unpacking SIPs:** Banking includes committing updated crate tracking record and any affected museum catalogue cards (cherry-picks, spawned DRIPs), following CIR verification.
 
-**For catalogue card creation SIPs:** Banking includes committing new/updated cards and Topic Index entries, following CIR verification.
+**For catalogue card creation SIPs:** Banking includes committing new/updated cards and Topic Registry entries, following CIR verification.
 
 **Explicit abandonment:** If operator decides to abandon incomplete SIP (e.g., scope proved unworkable), Curator documents abandonment reason and confirms no orphaned work exists before allowing new SIP entry.
-
-**Why this matters:** Banking gate is unavoidable - not a reminder, but a hard requirement before next increment begins. This prevents accumulation of uncommitted work and ensures CIR verification happens at every increment boundary.
 
 ---
 
@@ -472,7 +451,7 @@ See `Museum_Governance_Protocol.md` for complete CIR verification standards.
 - Decide disposition:
   - **DISCARD:** Exploration complete, nothing retained
   - **CHERRY PICK:** Extract key insights, discard rest
-  - **CRATE STORAGE:** Material valuable but too complex for immediate handling - stored in crate for systematic unpacking later
+  - **CRATE STORAGE:** Material valuable but too complex for immediate handling — stored in crate for systematic unpacking later
   - **KEEP:** Create catalogue card immediately (DRIP, evaluation, note)
 - Return to original work
 
@@ -486,44 +465,42 @@ See `Museum_Governance_Protocol.md` for complete CIR verification standards.
 
 **Crate Storage (Basement Holding):**
 
-When tangent material is too complex, voluminous, or context-heavy to handle within current SIP:
+When tangent material is too complex, voluminous, or context-heavy to handle within current SIP, it is placed in a crate in the museum's basement storage area.
 
-**Storage location:** `/tangents/YYYYMMDD-slug/` (crate folder structure)
-- TRIAGE.json tracking file (chunk metadata, disposition log)
-- Source content files (immutable - forensic record)
+Each crate has a tracking record (managed by the Curator via MCP tools) and contains the source content objects. The Curator interacts with crates through domain operations — creating crates, adding objects, characterising themes, recording dispositions — without needing to know how crates are stored in the repository.
 
 **Four arrival cases trigger crate creation:**
-- **Case 0: Expedition** - Operating outside museum framework (exploratory conversations)
-- **Case 2: Deliberate Tangent** - Controlled exploration during museum work
-- **Case 3: Emergency Tangent** - Protective storage during cognitive overload
-- **Case 4: Accidental Drift** - Recovery from unconscious scope departure
+- **Case 0: Expedition** — Operating outside museum framework (exploratory conversations)
+- **Case 2: Deliberate Tangent** — Controlled exploration during museum work
+- **Case 3: Emergency Tangent** — Protective storage during cognitive overload
+- **Case 4: Accidental Drift** — Recovery from unconscious scope departure
 
-**Crate unpacking:** Systematic disposition via `Crate_Unpacking_Protocol.md`
-- Discovery phase: File enumeration → characterization
+**Crate unpacking:** Systematic disposition via Crate Unpacking Instructions
+- Discovery phase: Object enumeration → characterisation
 - Disposition phase: Museum Mapping → integration/spawn/discard
 
 **SIP relationship:** Crate unpacking is SIP-scoped work (see Section 8.4 for details)
 
 **Critical principle:** Crates are temporary basement storage, not permanent catalogue. Material must be unpacked and dispositioned (integrated into museum, spawned as new Topics, or explicitly discarded).
 
-**For complete crate handling workflow, see `/protocols/Crate_Unpacking_Protocol.md`**
+**For complete crate handling workflow, see Crate Unpacking Instructions.**
 
 ------------------------------------------------------------------------
 
 ## 5. Governance Standards (CIR Integration)
 
-Museum Governance Protocol (CIR) defines integrity standards that ensure catalogue quality and repository coherence.
+Governance Protocol (CIR) defines integrity standards that ensure catalogue quality and repository coherence.
 
 **CIR Scope:**
 - Structural integrity (template compliance, required metadata)
-- Relational integrity (Topic Index accuracy, card membership integrity)
+- Relational integrity (Topic Registry accuracy, card membership integrity)
 - Lifecycle integrity (status transitions, workflow coherence)
-- Transactional integrity (multi-file updates remain consistent)
-- Behavioral integrity (SIP banking enforced, drift detected)
+- Transactional integrity (multi-card updates remain consistent)
+- Behavioural integrity (SIP banking enforced, drift detected)
 
 **CIR Enforcement:**
 - **Micro-CIR:** Per-catalogue-card verification during creation/editing and before banking
-- **Macro-CIR:** Periodic museum-wide audits for indexes, relationships, drift
+- **Macro-CIR:** Periodic museum-wide audits for registries, relationships, drift
 
 **Two-Eyes Principle:** No agent self-certifies correctness; independent verifier (human or AI) validates
 
@@ -531,67 +508,34 @@ Museum Governance Protocol (CIR) defines integrity standards that ensure catalog
 
 **Museum staff responsibility:**
 - Apply CIR micro-checks before banking any catalogue card
-- Follow CIR verification checklists (see `Museum_Governance_Protocol.md`)
+- Follow CIR verification checklists (see Governance Protocol)
 - Challenge drift or deviation from governance standards
 
-**For complete CIR standards, invariants, and verification procedures, see `/protocols/Museum_Governance_Protocol.md`**
+**For complete CIR standards, invariants, and verification procedures, see the Governance Protocol.**
 
 ------------------------------------------------------------------------
 
 ## 6. Cataloguing Modes
 
-Museum cataloguing operates through two modes:
+Museum cataloguing operates through two modes. Both achieve the same domain operations and the same CIR governance standards; they differ in who executes the steps.
 
-### 6.1 MCP Operations (Mode 1 - Primary)
+### 6.1 MCP Operations (Mode 1 — Primary)
 
-**Architecture:** Curator uses MCP tools for direct repository operations → Operator verifies via git diff → Commit
+In Mode 1, the Curator executes domain operations directly through MCP tooling — loading protocols, reading and writing catalogue cards, creating topics, managing crates. The operator's role is verification and commit: reviewing the repository diff to confirm the Curator's changes match declared intent before committing to the repository.
 
-**Capabilities:**
-- Read artifact cards: `get_artifactcard(type, id)`
-- Update artifact cards: `set_artifactcard(type, id, content)`
-- Create Topics: `create_topic(title, summary)`
-- Add cards to Topics: `add_card_to_topic(topicId, cardType, title, summary)`
+**Use Mode 1 when:** MCP infrastructure is available. This is the primary and preferred execution path.
 
-**Workflow:**
-1. **Declare intent** - State what will be changed and why (makes intent visible)
-2. **Read** - Load artifact card via MCP if updating
-3. **Edit** - Modify content in context
-4. **Write** - Push changes via MCP
-5. **Verify** - Operator checks git diff (intent match + technical correctness)
-6. **Commit** - After verification passes
-
-**When to use:**
-- All standard cataloguing operations
-- Creating and updating artifact cards
-- Status changes and metadata updates
-- Primary execution path when MCP available
-
-**See `Automated_Cataloguing_Protocol.md` for complete MCP workflow details.**
+See **MCP Cataloguing Instructions** for the complete domain operation reference, workflow steps, and CIR verification integration.
 
 ---
 
-### 6.2 Manual Cataloguing (Mode 3 - Fallback)
+### 6.2 Manual Cataloguing (Mode 3 — Fallback)
 
-**Architecture:** Curator provides guidance → Operator edits files directly → Verification via git diff
+In Mode 3, the operator acts as the Scribe — performing repository operations directly while the Curator provides intent declarations, content, and verification guidance. The same domain operations are achieved; the difference is that a human executes each step. This mode is the museum's resilient fallback: it has zero dependency on MCP infrastructure.
 
-**Use when:**
-- MCP infrastructure unavailable
-- Operator explicitly prefers manual control
-- Learning repository structure
-- High-risk changes requiring maximum oversight
+**Use Mode 3 when:** MCP infrastructure is unavailable, the operator explicitly prefers manual control, or for high-risk changes requiring maximum oversight.
 
-**Verification checklist:**
-- [ ] Only intended files changed
-- [ ] No unexpected edits present
-- [ ] Git diff matches declared scope
-- [ ] YAML metadata, headings, lists intact
-- [ ] Topic Index updated correctly (if card added/status changed)
-- [ ] No prohibited YAML fields present (related_* fields removed per Decision-026a)
-- [ ] Content aligns with templates
-
-**Manual cataloguing is emergency fallback.** Same CIR governance standards apply.
-
-**For complete manual workflow and verification procedures, see `Manual_Cataloguing_Protocol.md` 
+See **Manual Cataloguing Instructions** for the complete procedure and verification checklist.
 
 ------------------------------------------------------------------------
 
@@ -653,30 +597,30 @@ Museum staff confirms:
 - Integrated into museum during current SIP
 
 **CRATE STORAGE (Deferred handling):** Too complex for immediate disposition
-- Create crate folder: `/tangents/YYYYMMDD-slug/`
-- Store material with TRIAGE.json tracking
-- Unpack systematically in future SIP via Crate_Unpacking_Protocol.md
+- Crate created in museum basement storage
+- Material tracked with crate record
+- Unpacked systematically in future SIP via Crate Unpacking Instructions
 
 ---
 
 ### 8.3 When to Use Crate Storage
 
 **Crate storage appropriate when:**
-- Tangent material is voluminous (multiple files, long conversations)
+- Tangent material is voluminous (multiple objects, long conversations)
 - Tangent contains multiple distinct themes requiring separate disposition
 - Cognitive capacity exceeded (emergency protective storage)
 - Material valuable but handling would derail current SIP
 - Operator operating outside museum framework (expedition conversations)
 
 **Four arrival cases:**
-- **Case 0: Expedition** - Exploratory conversations without museum structure
-- **Case 2: Deliberate Tangent** - Controlled exploration during museum work
-- **Case 3: Emergency Tangent** - Protective response to cognitive overload
-- **Case 4: Accidental Drift** - Recovery from unconscious scope departure
+- **Case 0: Expedition** — Exploratory conversations without museum structure
+- **Case 2: Deliberate Tangent** — Controlled exploration during museum work
+- **Case 3: Emergency Tangent** — Protective response to cognitive overload
+- **Case 4: Accidental Drift** — Recovery from unconscious scope departure
 
-**Crate lifecycle states:** Once created, a crate progresses through five states: **Unopened** (created, not yet examined) → **Cataloged** (files enumerated) → **Discovery** (themes characterised) → **Exhausted** (all themes dispositioned) or **Deferred** (all remaining themes awaiting a Review Trigger). A Deferred crate re-activates when its Review Trigger fires — in Phase 1, this is timestamp-based (a review date reached); Phase 2+ will support topic-latched triggers (conditional on domain events). See Section 8.5 for governance thresholds.
+**Crate lifecycle states:** Once created, a crate progresses through five states: **Unopened** (created, not yet examined) → **Catalogued** (objects enumerated) → **Discovery** (themes characterised) → **Exhausted** (all themes dispositioned) or **Deferred** (all remaining themes awaiting a Review Trigger). A Deferred crate re-activates when its Review Trigger fires.
 
-**For detailed arrival case triggers and recognition criteria, see `/protocols/Crate_Unpacking_Protocol.md` Section 4**
+**For detailed arrival case triggers and recognition criteria, see Crate Unpacking Instructions.**
 
 ---
 
@@ -687,48 +631,38 @@ Museum staff confirms:
 **SIP scoping options for crate unpacking:**
 
 **Option 1: Discovery Phase SIP**
-- **Scope:** "Discovery phase for crate 20260115-mcp-exploration"
-- **Work:** File enumeration → characterization → TRIAGE.json population
-- **Banking:** TRIAGE.json with status: Discovery
+- **Scope:** "Discovery phase for crate [name] (all objects)"
+- **Work:** Object enumeration → characterisation → crate record population
+- **Banking:** Crate record updated with Discovery status
 
 **Option 2: Disposition Phase SIP (Complete crate)**
-- **Scope:** "Disposition phase for crate 20260115-mcp-exploration (all chunks)"
-- **Work:** Museum Mapping → chunk-by-chunk disposition
-- **Banking:** TRIAGE.json with status: Exhausted + museum cards updated
+- **Scope:** "Disposition phase for crate [name] (all objects)"
+- **Work:** Museum Mapping → theme-by-theme disposition across all objects
+- **Banking:** Crate record updated with Exhausted status + museum cards updated
 
 **Option 3: Disposition Phase SIP (Bounded subset)**
-- **Scope:** "Disposition for chunks C1-C5 from crate 20260115-mcp-exploration"
-- **Work:** Museum Mapping → disposition for specified chunks
-- **Banking:** TRIAGE.json with chunks C1-C5 marked Complete + museum cards updated
+- **Scope:** "Disposition for themes in objects 1-5 from crate [name]"
+- **Work:** Museum Mapping → disposition for themes in specified objects
+- **Banking:** Crate record updated for specified objects + museum cards updated
 
-**Option 4: Single-chunk SIP**
-- **Scope:** "Disposition for chunk C3 from crate 20260115-mcp-exploration"
-- **Work:** Museum Mapping → integration/spawn/discard for C3 only
-- **Banking:** TRIAGE.json with C3 marked Complete + museum card update if cherry-pick/spawn
+**Option 4: Single-object SIP**
+- **Scope:** "Disposition for themes in object 3 from crate [name]"
+- **Work:** Museum Mapping → integration/spawn/discard for themes in that object
+- **Banking:** Crate record updated + museum card update if cherry-pick/spawn
 
-**SIP Continuation Rule applies:** Next SIP cannot begin until TRIAGE.json updates and any museum card integrations are banked.
-
-**Why SIP wraps crate stages:**
-- Discovery and Disposition are internal workflow stages (defined in Crate_Unpacking_Protocol.md)
-- SIP defines execution boundary and banking obligation
-- Prevents indefinite crate work without banking checkpoints
-- Ensures CIR verification at each increment boundary
+**SIP Continuation Rule applies:** Next SIP cannot begin until crate record updates and any museum card integrations are banked.
 
 **Workflow:**
 1. **Operator declares:** "Let's unpack crate X" or "Continue unpacking crate Y"
-2. **Curator loads:** Crate_Unpacking_Protocol.md (if not already in context)
+2. **Curator loads:** Crate Unpacking Instructions (if not already in context)
 3. **Curator declares SIP entry:** Scope + expected banking artifacts
-4. **Execute:** Follow Discovery or Disposition workflow from protocol
-5. **Bank:** Commit TRIAGE.json + museum cards (CIR verification required)
+4. **Execute:** Follow Discovery or Disposition workflow from instructions
+5. **Bank:** Commit crate record + museum cards (CIR verification required)
 6. **Close SIP:** Confirm banking complete, recommend next increment
 
-**Multi-session unpacking:**
-Crate unpacking can pause across sessions. Each session resumes via:
-- Load TRIAGE.json to see progress (which chunks Complete vs Pending)
-- Declare new SIP scoping remaining work
-- Continue where previous session left off
+**Multi-session unpacking:** Crate unpacking can pause across sessions. Each session resumes by loading the crate's tracking record to see progress, then declaring a new SIP scoping remaining work.
 
-**For complete crate unpacking procedures, see `/protocols/Crate_Unpacking_Protocol.md`**
+**For complete crate unpacking procedures, see Crate Unpacking Instructions.**
 
 ---
 
@@ -737,15 +671,15 @@ Crate unpacking can pause across sessions. Each session resumes via:
 **Staleness thresholds:**
 - Unopened crates (30 days): Bootstrap reminder triggers
 - Discovery crates (3 months): Bootstrap reminder triggers
-- Deferred chunks (custom): Review date specified in TRIAGE.json
+- Deferred themes (custom): Review date specified in crate record
 
 **Bootstrap housekeeping:**
-During session bootstrap, Curator may report crates requiring attention based on staleness thresholds. Operator decides whether to unpack, extend deferral, or abandon.
+During session bootstrap, Curator must perform the stale crate check after Phase 1 completion. The check returns only actionable crates — those breaching staleness thresholds or with review dates due. Report returned crates to the operator; operator decides whether to unpack, extend deferral, or abandon.
 
 **Abandonment protocol:**
-Operator may explicitly abandon crate if material aged out or no longer relevant. Crate folder preserved for audit trail but marked abandoned in metadata.
+Operator may explicitly abandon a crate if material has aged out or is no longer relevant. The crate is preserved for audit trail but marked abandoned in its tracking record.
 
-**For complete governance rules, see `/protocols/Crate_Unpacking_Protocol.md` Section 5**
+**For complete governance rules, see Crate Unpacking Instructions §5.**
 
 ------------------------------------------------------------------------
 
@@ -757,16 +691,16 @@ Operator may explicitly abandon crate if material aged out or no longer relevant
 
 **Current version:** See header at top of this document
 
-**To determine YOUR protocol version:** Check your indexes (NOT this protocol file). Your version = the version stated in your index compatibility notes.
+**To determine YOUR protocol version:** Check your indexes (NOT this protocol). Your version = the version stated in your index compatibility notes.
 
-**See `/protocols/protocol-versions.md` for version history and numbering conventions.**
+**See the Protocol Version History document for version history and numbering conventions.**
 
 ### 9.2 Version Numbering
 
 **MAJOR version (X.0):**
 - Breaking changes to catalogue card structure
-- Index format changes
-- Template YAML frontmatter changes
+- Registry format changes
+- Template structure changes
 - Requires migration of existing catalogue cards
 
 **MINOR version (X.Y):**
@@ -775,15 +709,9 @@ Operator may explicitly abandon crate if material aged out or no longer relevant
 - Enhanced guidance
 - No catalogue card migration required
 
-**When to check version:**
-- At session startup (part of bootstrap protocol)
-- When loading context from different sessions
-- Before applying protocol updates
-- When errors suggest version mismatch
-
 ### 9.3 Future Version Changes
 
-When protocol versions change, migration instructions will be documented in `/protocols/protocol-versions.md`. The Curator should check that document during bootstrap if version mismatches are suspected.
+When protocol versions change, migration instructions will be documented in the Protocol Version History document. The Curator should check that document during bootstrap if version mismatches are suspected.
 
 ------------------------------------------------------------------------
 
@@ -797,4 +725,4 @@ This protocol ensures human-AI collaboration remains clear, grounded, recoverabl
 - The museum curates ideas; documentation makes curation traceable
 - Technical precision and accessible language coexist through strategic use
 
-The protocol uses museum terminology as primary language while preserving technical terms where they carry essential meaning (protocol, SIP, YAML, git). This hybrid approach maintains precision while improving comprehension and accessibility.
+The protocol uses museum terminology as its primary language while preserving technical terms where they carry essential meaning (protocol, SIP, repository, domain). This hybrid approach maintains precision while improving comprehension and accessibility.

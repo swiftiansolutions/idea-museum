@@ -1,21 +1,21 @@
 # Museum Governance Protocol (CIR)
 
-**Version:** 2.3
+**Version:** 2.4
 **Status:** Active  
 **Modules:** Core, MCP Operations, Manual Operations  
-**Aligned To:** Idea Museum Protocol v2.3
+**Aligned To:** Idea Museum Protocol v2.6
 
 ---
 
 ## Purpose
 
-CIR defines the integrity and governance rules that keep the repository coherent as a **museum** of interrelated catalogue cards (DRIPs, Evaluations, Decisions, Next-Actions, protocols, templates, indexes).
+CIR defines the integrity and governance rules that keep the repository coherent as a **museum** of interrelated catalogue cards (DRIPs, Evaluations, Decisions, Next-Actions, protocols, templates, registries).
 
 CIR exists to ensure:
 - **Structural integrity** (template and schema correctness)
-- **Relational integrity** (Topic Index accuracy and card membership integrity)
+- **Relational integrity** (Topic Registry accuracy and card membership integrity)
 - **Lifecycle integrity** (DRIP → Evaluation → Decision → Next-Actions coherence)
-- **Transactional integrity** (multi-file updates remain consistent)
+- **Transactional integrity** (multi-card updates remain consistent)
 - **Behavioural integrity** (SIP / MCP Operations / Manual Operations behaviours remain compliant)
 
 ---
@@ -23,7 +23,7 @@ CIR exists to ensure:
 ## Definitions
 
 - **Micro-CIR:** Per-catalogue-card integrity checks during creation/editing and before banking.
-- **Macro-CIR:** Museum-wide audit checks for indexes, relationships, drift, and coherence.
+- **Macro-CIR:** Museum-wide audit checks for registries, relationships, drift, and coherence.
 - **Two-Eyes Principle:** No agent self-certifies correctness; an independent verifier (human or AI) validates.
 - **Multi-Model Verification:** Optional Two-Eyes extension using multiple LLMs to reveal interpretation variance.
 
@@ -35,21 +35,20 @@ CIR governs **integrity**, not judgement. CIR does **not**:
 - Decide architecture
 - Create strategy
 - Judge content quality beyond integrity criteria
-- Replace SIP, MCP Operations procedures, or Manual Operations procedures
+- Replace SIP, MCP Cataloguing Instructions procedures, or Manual Cataloguing Instructions procedures
 
 CIR **does** govern:
 
 1) **Structural Integrity**
 - Template authority compliance (required headings/ordering)
 - Required metadata presence and correctness
-- Filename and directory correctness
 - No shape drift
 
 2) **Relational Integrity**
-- Topic Index accurately reflects card membership
-- Topic IDs remain consistent across cards and Topic Index
-- No orphaned cards (cards listed in Topic Index but files don't exist)
-- No missing cards (card files exist but not listed in Topic Index)
+- Topic Registry accurately reflects card membership
+- Topic IDs remain consistent across cards and Topic Registry
+- No orphaned cards (cards listed in Topic Registry but not existing in repository)
+- No missing cards (cards existing in repository but not listed in Topic Registry)
 - Archive transitions preserve relationship data
 
 3) **Lifecycle Integrity**
@@ -60,13 +59,13 @@ CIR **does** govern:
 - Legacy-status recovery is valid: unknown or non-canonical statuses may transition to a known valid target to enable museum repair
 
 4) **Transactional Integrity**
-- Multi-file changes are treated as a transaction
-- No partial updates (no orphaned links/indexes)
+- Multi-card changes are treated as a transaction
+- No partial updates (no orphaned links/registries)
 
 5) **Behavioural Integrity**
 - SIP banking gate enforced
-- MCP Operations procedures executed deterministically
-- Manual Operations workflow includes diff verification
+- MCP Cataloguing Instructions procedures executed deterministically
+- Manual Cataloguing Instructions workflow includes diff verification
 - Drift detection and correction behaviours applied
 
 ---
@@ -75,19 +74,19 @@ CIR **does** govern:
 
 **CIR is the governance layer** that defines canonical quality standards for museum operations.
 
-### CIR ⟷ Museum Charter (Idea Museum Protocol)
+### CIR ⟷ Museum Charter (Curator Protocol)
 
 - The Charter defines WHAT is curated (catalogue card types, structure, workflow)
 - The Charter defines HOW the team collaborates (SIP, roles, session management)
 - CIR defines WHAT "quality" means (integrity standards)
 - The Charter references CIR for quality governance
 
-### CIR ⟷ MCP Operations (Mode 1 cataloguing automation)
+### CIR ⟷ MCP Operations (Mode 1 cataloguing)
 
 - MCP Operations implements CIR standards via deterministic, safe execution
 - MCP Operations procedures include CIR checklists for verification
 - CIR is the authority; MCP Operations is one implementation mechanism
-- Relationship: MCP Operations achieves CIR standards through automated tooling
+- Relationship: MCP Operations achieves CIR standards through domain tooling
 
 ### CIR ⟷ Manual Operations (Mode 3 cataloguing workflow)
 
@@ -116,8 +115,8 @@ CIR guarantees the following invariants across all museum operations:
 - Required sections and metadata are present and correctly ordered
 
 2. **Relational Fidelity**
-- Topic Index entries accurately reflect the state of catalogue cards
-- Topic IDs remain consistent across cards and Topic Index
+- Topic Registry entries accurately reflect the state of catalogue cards
+- Topic IDs remain consistent across cards and Topic Registry
 - No orphaned or missing cards
 - Card membership in Topics is complete and accurate
 
@@ -129,8 +128,8 @@ CIR guarantees the following invariants across all museum operations:
 - Legacy-status recovery (unknown status → known valid target) is a valid repair operation
 
 4. **Transactional Fidelity**
-- Multi-file changes are treated as a single transaction
-- No partial banking (no orphaned links, indexes, or references)
+- Multi-card changes are treated as a single transaction
+- No partial banking (no orphaned links, registries, or references)
 
 5. **Behavioural Fidelity**
 - SIP banking gate enforced consistently
@@ -155,15 +154,48 @@ Applied during:
 - Manual Operations cataloguing
 - SIP banking gate
 
-Minimum checks:
-- Template structure preserved
-- Required metadata present and correct (`topic_id`, `card_type`, `status`)
-- **Prohibited fields absent** (`related_*` YAML fields must not exist)
-- Topic Index entry exists and accurate
-- No unintended diff
-- No orphaned or missing cards
-
 Micro-CIR is **mandatory** for all banking operations.
+
+**In MCP mode, micro-CIR responsibilities are distributed across three parties.** The checklist below makes that distribution explicit. A Curator operating in Mode 1 is not responsible for items the MCP layer enforces automatically, and cannot verify items that require direct repository access.
+
+---
+
+#### 🔒 MCP-Enforced — No Curator check required
+
+These invariants are guaranteed by the MCP infrastructure. The Curator cannot violate them and does not need to verify them.
+
+- **YAML schema and structure** — The storage layer owns YAML projection entirely. The Curator never writes YAML directly; the persistence layer generates it from the domain model.
+- **Required metadata fields** (`topic_id`, `card_type`) — Set by `create_catalogue_card` and maintained by the storage layer. The Curator does not set these; they cannot be wrong through Curator action.
+- **Card creation from template** — `create_catalogue_card` uses the authoritative template. Malformed card structure at creation is not possible through this path.
+- **Upgrade gate** — Write tools reject operations on legacy cards unless `upgrade_catalogue_card` has been run first. The Curator cannot write to an unupgraded card.
+- **Prohibited fields absent** (`related_*` YAML fields) — Enforced by the storage layer as a consequence of Decision-026a. These fields are not part of the current domain model and cannot be introduced through MCP operations.
+
+---
+
+#### 🔍 Curator-verifiable in MCP mode
+
+The Curator actively confirms these before declaring ready to bank.
+
+- **Card status and metadata correct** — Verify via `get_catalogue_card_yaml` (metadata envelope only, token-efficient) or `get_catalogue_card` (full card). Confirm status field matches the intended lifecycle state.
+- **Card body content correct** — `get_catalogue_card` returns a structured envelope with a clean body field (no raw YAML). The Curator can read and reason about body content correctness, template compliance, and lifecycle appropriateness.
+- **Topic-level state correct** — `get_topic` returns the full `TopicDigestEntry` for a single topic, trying active index first with archive fallback. Use to verify a topic's current state and card membership after registry operations without loading the full digest.
+- **Lifecycle appropriateness** — Reason from the body: does content match the card type? Is the status transition coherent with prior state?
+- **SIP scope completeness** — Confirm all cards that should have been touched in this increment were touched, and no out-of-scope cards were modified.
+- **Intent alignment** — Confirm that the changes made match the declared intent from SIP entry.
+
+---
+
+#### 👁 Operator-verified — requires repository diff
+
+The Curator has no visibility into these. They are the operator's gate before committing.
+
+- **No unintended diff** — Only the operator, reviewing the repository diff, can confirm that only intended files changed. This is the most important check in the entire checklist and cannot be delegated to the Curator.
+- **No orphaned or missing cards** — The Curator can see what the Topic Registry claims exists; the operator verifies via diff that the file system matches the registry.
+- **Transactional completeness** — Where a SIP requires multiple cards to be committed together, the operator confirms the diff contains all intended changes as a single coherent commit.
+
+---
+
+**In Manual mode (Mode 3):** All three categories become operator responsibilities. The Curator declares intent and provides content; the operator executes and verifies everything, including items the MCP layer would otherwise enforce automatically.
 
 ---
 
@@ -171,13 +203,13 @@ Micro-CIR is **mandatory** for all banking operations.
 
 Applied when:
 - Governance or charter documents change
-- Large multi-file migrations occur
-- Index drift or structural inconsistency is suspected
+- Large multi-card migrations occur
+- Registry drift or structural inconsistency is suspected
 
 Minimum checks:
-- Topic Index completeness (all cards listed)
-- Topic Index integrity (no orphans, no missing cards)
-- Topic ID consistency across cards and Topic Index
+- Topic Registry completeness (all cards listed)
+- Topic Registry integrity (no orphans, no missing cards)
+- Topic ID consistency across cards and Topic Registry
 - Archive/Active split maintained correctly
 - Version alignment across protocols
 
@@ -219,63 +251,59 @@ Verification depth **must increase** with severity.
 
 ---
 
-### Index Integrity Checklist (Mandatory for Topic Index Updates)
+### Index Integrity Checklist (Mandatory for Topic Registry Updates)
 
-**Critical:** This checklist is **mandatory** when adding, updating, or archiving cards via Topic Index. Per Decision-026a Condition 3, Topic Index is a centralized authority point requiring active integrity monitoring.
+**Critical:** This checklist is **mandatory** when adding, updating, or archiving cards via Topic Registry. Per Decision-026a Condition 3, Topic Registry is a centralised authority point requiring active integrity monitoring.
 
-**Purpose:** Ensure Topic Index accuracy and prevent centralized failure mode corruption. Topic Index serves as single authoritative source for relationships (catalogue-as-authority architecture); corruption affects all relationship resolution.
+**Purpose:** Ensure Topic Registry accuracy and prevent centralised failure mode corruption.
 
 **When to execute:**
-- After MCP tool calls that modify Topic Index (create_topic, add_card_to_topic, update_topic_card_status, archive_topic)
-- After operator manually edits Topic Index (Mode 3)
-- Before SIP closure if Topic Index was modified during increment
+- After MCP domain operations that modify the Topic Registry (create_topic, register_catalogue_card_with_topic, transition_catalogue_card_status, archive_topic)
+- After operator manually edits the Topic Registry (Mode 3)
+- Before SIP closure if the Topic Registry was modified during increment
 - During Macro-CIR audits
 
 ---
 
-**Pre-Update Verification:**
-- [ ] Topic section exists in correct registry (Active or Archive based on status)
-- [ ] Topic ID matches card's `topic_id` YAML field
-- [ ] No duplicate entries for same card
+**Pre-Update Verification — Curator:**
+- [ ] Topic ID to be used matches the card's `topic_id` metadata (verify via `get_catalogue_card_yaml` if in doubt)
+- [ ] No duplicate entries for same card exist in the registry (check topic digest)
 
-**Post-Update Verification:**
-- [ ] Card appears exactly once in Topic Index
-- [ ] Card status in Topic Index matches card YAML `status` field
-- [ ] All required subsections present (DRIP/Evaluations/Decision/Next-Actions)
+**Post-Update Verification — Curator:**
+- [ ] Card status in Topic Registry matches card's current status (verify via `get_catalogue_card_yaml`)
+- [ ] All required subsections present (DRIP/Evaluations/Decision/Next-Actions) — reason from operation response
+
+**Post-Update Verification — Operator (repository diff required):**
+- [ ] Card appears exactly once in Topic Registry
 - [ ] No formatting corruption (heading levels, bullet structure intact)
-- [ ] Git diff shows ONLY intended changes
-
-**Archive Transition Verification (if applicable):**
-- [ ] Card copied to Archive before deletion from Active
-- [ ] Card exists in Archive (visual confirmation)
-- [ ] Card removed from Active
-- [ ] Git diff shows atomic transaction (both files updated)
+- [ ] Repository diff shows ONLY intended changes
+- [ ] Archive transitions are atomic — both registries updated in same commit (if applicable)
 
 ---
 
 **Failure Response:** If any check fails, STOP and correct before committing.
 
 **Corrective actions:**
-1. Review git diff to identify unintended changes
-2. Restore from git history if corruption detected
-3. Re-execute MCP operation if tool error suspected
+1. Review repository diff to identify unintended changes
+2. Restore from repository history if corruption detected
+3. Re-execute MCP domain operation if tool error suspected
 4. Manually correct if formatting issue
 5. Verify correction via checklist re-execution
 
 **Integration:** This checklist must be executed:
 - During Micro-CIR verification before banking
-- After any Topic Index modification
-- Before every SIP closure that involves Topic Index changes
+- After any Topic Registry modification
+- Before every SIP closure that involves Topic Registry changes
 
 ---
 
 **Rationale (Decision-026a Context):**
 
-Topic Index serves as single authoritative source for all catalogue card relationships (catalogue-as-authority architecture). This eliminates YAML cross-reference synchronization problems but creates centralized failure mode: Topic Index corruption affects all relationship resolution.
+Topic Registry serves as single authoritative source for all catalogue card relationships (catalogue-as-authority architecture). This eliminates synchronisation problems but creates centralised failure mode: Topic Registry corruption affects all relationship resolution.
 
-Manual integrity verification is weak governance but necessary until automated linting exists. Checklist standardizes verification process and reduces corruption risk through systematic review.
+Manual integrity verification is weak governance but necessary until automated linting exists. Checklist standardises verification process and reduces corruption risk through systematic review.
 
-**Implementation Status:** Manual checklist operational (v2.3). Automated linting planned as future enhancement.
+**Implementation Status:** Manual checklist operational (v2.4). Automated linting planned as future enhancement.
 
 ---
 
@@ -286,4 +314,4 @@ Planned enhancements to CIR include:
 - Explicit pass/fail criteria for Micro- and Macro-CIR
 - Defined cadence for Macro-CIR audits
 - Tooling support for automated integrity checks
-- Automated Topic Index linting (replaces manual checklist)
+- Automated Topic Registry linting (replaces manual checklist)

@@ -65,10 +65,10 @@ The methodology uses museum terminology as its primary language. Curator behavio
 
 These protocols define how the Scribe role executes - either through MCP infrastructure (Mode 1 automated) or manual human operations (Mode 3 fallback). Both achieve the same CIR governance standards.
 
-### **Automated Cataloguing Protocol** (MCP Operations - Mode 1)
-**File:** `Automated_Cataloguing_Protocol.md`
-**Version:** 2.3
-**Purpose:** Defines MCP (Model Context Protocol) operations for automated repository access.
+### **MCP Cataloguing Instructions** (MCP Operations - Mode 1)
+**File:** `mcp-cataloguing-instructions.md`
+**Version:** 2.7
+**Purpose:** Defines how to execute museum cataloguing domain operations via MCP infrastructure.
 
 **What it defines:**
 - MCP tool capabilities (read/write artifact cards, create topics, add cards)
@@ -84,10 +84,10 @@ These protocols define how the Scribe role executes - either through MCP infrast
 
 ---
 
-### **Manual Cataloguing Protocol** (Manual Operations - Mode 3)
-**File:** `Manual_Cataloguing_Protocol.md`
-**Version:** 2.3
-**Purpose:** Defines tool-agnostic manual workflow achieving same integrity guarantees as MCP operations.
+### **Manual Cataloguing Instructions** (Manual Operations - Mode 3)
+**File:** `manual-cataloguing-instructions.md`
+**Version:** 2.5
+**Purpose:** Defines tool-agnostic manual workflow achieving the same integrity guarantees as MCP operations.
 
 **What it defines:**
 - Manual edit patterns (how Operator acts as Scribe)
@@ -105,7 +105,7 @@ These protocols define how the Scribe role executes - either through MCP infrast
 ### **Crate Unpacking Protocol** (Tangent Storage Operations)
 **Name:**Crate Unpacking Protocol  
 **File:** `Crate-Unpacking-Protocol.md`  
-**Version:** 1.0  
+**Version:** 2.1  
 **Purpose:** Operational guidance for unpacking tangent crates through systematic Discovery and Disposition phases.
 
 **What it defines:**
@@ -123,6 +123,21 @@ These protocols define how the Scribe role executes - either through MCP infrast
 **When to load:** Operator declares "let's unpack a crate" or Discovery/Disposition phase work scheduled.
 
 **Authority:** Decision-004a (Tangent Storage & Unpacking Mechanism)
+
+### Triage MCP Tool Suite (Crate Operations Infrastructure)
+**Purpose:** Live MCP infrastructure implementing the Crate Unpacking Protocol workflow. Distinct from catalogue card operations — these tools operate on crates, not DRIPs/Evaluations/Decisions/Next-Actions.
+
+| Tool | Phase | Purpose |
+|------|-------|---------|
+| `triage_initialise_crate` | Pre-Cataloging | Creates a new crate in Unopened state |
+| `triage_add_markdown_object` | Pre-Cataloging | Adds a markdown object file to an open crate |
+| `triage_catalogue_crate` | Cataloging | Enumerates crate files as objects |
+| `triage_create_theme` | Discovery | Creates a semantic theme within an object |
+| `triage_update_disposition` | Disposition | Records disposition decisions for a theme |
+| `triage_search_crates` | Any | Searches crate themes by keywords |
+| `get_crate_digest` | Bootstrap | Returns actionable crates for staleness reporting at session start |
+| `get_tangent_triage_schema` | Any | Returns TRIAGE.json v2.0 schema for validation |
+
 
 ---
 

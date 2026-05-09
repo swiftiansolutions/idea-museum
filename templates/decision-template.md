@@ -1,17 +1,10 @@
 ---
-title: "Decision: [Topic Title]"
-status: "[Proposed | Partial | Accepted | Deprecated | Superseded]"
-date: "YYYY-MM-DD"
-operator: "[Name]"
-topic_id: "###"
+template_id: dec
+card_type: decision
+template_version: 1.0.0
 ---
 
-# Decision-[TopicID]: [Topic Title]
-
-**Status:** [Proposed | Partial | Accepted | Deprecated | Superseded]  
-**Date:** YYYY-MM-DD  
-**Operator:** [Name]  
-**Topic ID:** ###
+# Decision-[{{topic_id}}: [{{title}}]
 
 ---
 
@@ -480,6 +473,6 @@ When Decision is created, add entry to `/docs/decisions/decisions-index.md` with
 
 ---
 
-**Template Version:** 2.0 (Museum Language)  
+**Template Version:** {{template_version}}
 **Aligned With:** Idea Museum Protocol v2.0, Museum Conceptual Model v2.0  
 **Breaking Change:** Redesigned from decision-centric to understanding-centric framing for universal applicability

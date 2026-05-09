@@ -28,6 +28,16 @@
 * **Role:** Manages the one-to-many relationship between an Artifact and its Cards. 
 * **Cognitive Scaffold:** Suffixes represent "rooms" or "phases" of examination. `a` is usually the primary/initial card; `b`, `c`, etc., are subsequent or parallel views.
 
+### 2.3 Template Definition Rules
+
+Each creation template contains:
+
+1. YAML template metadata with `template_id`, `card_type`, and `template_version`.
+2. A markdown body that may use only `{{card_id}}`, `{{topic_id}}`, and `{{title}}`.
+
+The template YAML is not catalogue-card YAML and must not be copied into created card bodies.
+
+
 ---
 
 ## 3. Topic ID Assignment Process

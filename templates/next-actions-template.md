@@ -1,21 +1,13 @@
 ---
-title: "Next Actions: [Topic Title]"
-status: "[Pending | Open | In Progress | Complete]"
-operator: "[Name]"
-topic_id: "###"
-created: "YYYY-MM-DD"
-completed: null
+template_id: nact
+card_type: next-actions
+template_version: 1.0.0
 ---
 
-# Next Actions-[TopicID]: [Topic Title]
+# Next-Actions-{{card_id}}: {{title}}
 
-**Status:** [Pending | In Progress | Complete]  
-**Operator:** [Name]  
-**Created:** YYYY-MM-DD  
-**Completed:** (not yet complete)  
-**Topic ID:** ###
+**Topic ID:** {{topic_id}}
 
----
 
 ## The Exhibition Schedule
 
@@ -300,6 +292,6 @@ When Next-Actions is created, add entry to `/docs/next-actions/next-actions-inde
 
 ---
 
-**Template Version:** 2.0 (Museum Language)  
+**Template Version:** {{template_version}}
 **Aligned With:** Idea Museum Protocol v2.0, Museum Conceptual Model v2.0  
 **Breaking Change:** Added exhibition framing and [Pending] status for v2.0 alignment

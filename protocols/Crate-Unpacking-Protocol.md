@@ -1,6 +1,6 @@
 # Crate Unpacking Protocol
 
-**Version:** 2.0  
+**Version:** 2.2  
 **Status:** Active  
 **Purpose:** Operational guidance for unpacking tangent crates through systematic Discovery and Disposition phases  
 **Authority:** Decision-004a (Tangent Storage & Unpacking Mechanism)  
@@ -296,30 +296,13 @@ Deferred → Discovery  (review date reached, work resumes)
 
 **Workflow:**
 
-1. **List directory contents:**
-   ```bash
-   ls -lh /tangents/20260115-mcp-exploration/
-   ```
+1. **Enumerate crate objects:**
+  `triage_catalogue_crate(crateId="20260115-mcp-exploration")`
+  The tool enumerates all files as numbered objects (object_id: "1", "2", "3"...), records filenames and sizes, leaves themes arrays empty, and advances crate status to Cataloged. No manual TRIAGE.json editing required.
 
-2. **Obtain file sizes from OS properties:**
-   - Windows: Right-click → Properties → Size
-   - Linux/Mac: `stat` command or `ls -l`
-   - File explorer size column
+2. **Verify enumeration result:** Confirm object count and filenames match expected crate contents. The tool response lists all discovered objects.
 
-3. **Create object entries in TRIAGE.json:**
-   - One object per file (object_id: "1", "2", "3"...)
-   - Record filename
-   - Record file_size_bytes (optional but useful)
-   - **Leave themes array EMPTY** (populated in Phase 2)
-   - Set object status: Pending
-
-4. **Set crate_metadata:**
-   - crate_created (folder timestamp or current date)
-   - folder_name (must match actual folder)
-   - source_context (empty string if unknown)
-   - arrival_case (default "unknown" if uncertain)
-
-5. **Update crate status:** Unopened → **Cataloged**
+3. **Update crate status:** Unopened → **Cataloged** (handled by tool)
 
 **Example TRIAGE.json after Cataloging Phase:**
 ```json
@@ -375,7 +358,7 @@ Deferred → Discovery  (review date reached, work resumes)
 
 **Purpose:** Create themes within objects and characterize them
 
-**Input:** TRIAGE.json with objects listed (empty themes arrays), status Cataloged  
+**Input:** TRIAGE.json with objects listed (empty themes arrays), status Cataloged. Load current crate state via `get_triage_crate(crateId)` before beginning work - this provides the authoritative TRIAGE record and confirms object inventory without requiring the operator to describe it.  
 **Output:** TRIAGE.json with characterized themes, status Discovery  
 **Cognitive cost:** Token-expensive (must read files and generate summaries)
 
@@ -420,6 +403,34 @@ Deferred → Discovery  (review date reached, work resumes)
   "themes": []
 }
 ```
+
+---
+
+### Step 1a: Search Before Reading - Targeted Object Retrieval
+
+**Goal:** Use search to identify relevant sections within objects before committing a full object read to context
+
+**When to use:** Before loading any object file in full, consider whether `search_crate_content` can surface the relevant sections first. This is particularly valuable for large crates (many objects, high density) where loading all objects would exhaust the context window before Disposition is reached.
+
+**Workflow:**
+
+1. **Search the crate for relevant content:**
+  ```
+  search_crate_content(query="<keyword>", crateId="<slug>")
+  ```
+  Always scope with `crateId` to prevent cross-crate noise.
+
+2. **Review snippets:** Results show which objects and sections contain the queried content, with section-level excerpts.
+
+3. **Decide read depth:**
+  - Snippets sufficient for theme characterization -> create theme entry without full object read
+  - Snippets indicate relevance but more context needed -> load targeted section or full object
+
+4. **Advisory boundary:** Search results indicate where content appears - TRIAGE.json remains the authority for crate structure and disposition state. If search returns no results for a known object, the index may be stale; run `rebuild_search_index scope=crates` and retry before concluding the object contains no relevant content.
+
+**Benefit:** A curator entering Discovery with a large crate can use search to prioritise which objects to read fully, deferring or discarding objects with no relevant content without incurring the full context cost of reading them.
+
+**Note:** This step is advisory and optional - it does not replace reading objects, it reduces unnecessary reads. For small crates (2-3 objects, low density) the overhead of a search query may not be worth it; proceed directly to Step 2.
 
 ---
 
@@ -631,7 +642,7 @@ Operator decision: Create 3 themes:
 
 **Purpose:** Systematically examine themes and disposition into museum structure
 
-**Input:** TRIAGE.json with characterized themes, status Discovery  
+**Input:** TRIAGE.json with characterized themes, status Discovery. Load current crate state via `get_triage_crate(crateId)` before beginning work - confirms which themes are Pending, In Progress, Complete, or Deferred without relying on session memory or operator description.  
 **Output:** All themes dispositioned, museum updated, status Exhausted  
 **Cognitive cost:** Highest - full examination and integration work
 
@@ -920,12 +931,11 @@ Operator decision: Create 3 themes:
 
 **Workflow:**
 
-1. Curator scans `/tangents/` directory
-2. Check each crate status (Unopened > 30 days? Discovery > 90 days? Deferred themes with review dates?)
-3. Report to operator
-4. Operator decides: Unpack today, abandon, or remind next session
+1. Curator calls `get_crate_digest()` with no parameters — the tool returns only actionable crates (those breaching staleness thresholds or with review dates due)
+2. Report returned crates to operator with status and age
+3. Operator decides: Unpack today, extend deferral, or abandon
 
-**Not mandatory:** Operator can skip if focused on other work
+**Silent pass:** If no crates exist or none breach thresholds, no report is needed — proceed to Phase 2.
 
 ---
 
@@ -942,7 +952,7 @@ Operator decision: Create 3 themes:
 1. Operator declares: "Abandon crate X"
 2. Document reason in crate_metadata
 3. Do NOT delete folder (preserves audit trail)
-4. Optionally move to `/tangents/abandoned/`
+4. Mark abandoned in crate metadata — the repository preserves the crate folder as audit trail
 
 **Abandonment is reversible:** Can later unpack if context changes.
 
@@ -1077,21 +1087,30 @@ This protocol provides **normative operational guidance** synthesized from six e
 
 ---
 
-### Future Enhancements
+### MCP Tool Surface (Operational)
 
-**MCP automation (Next-Actions-004c):**
-- `triage_catalogue_crate()` → Object enumeration
-- `triage_create_theme()` → Theme creation
-- `triage_update_disposition()` → Disposition recording
-- `triage_inventory()` → Staleness detection
+The following tools are live infrastructure implementing this protocol's workflow:
 
-**Schema enhancements:**
+| Tool | Phase | Purpose |
+|------|-------|---------|
+| `triage_initialise_crate` | Pre-Cataloging | Creates a new crate in Unopened state |
+| `triage_add_markdown_object` | Pre-Cataloging | Adds a markdown object file to an open crate |
+| `triage_catalogue_crate` | Cataloging | Object enumeration (Unopened → Cataloged) |
+| `triage_create_theme` | Discovery | Theme creation within an object |
+| `triage_update_disposition` | Disposition | Records disposition decisions for a theme |
+| `search_catalogue` | Discovery / Disposition | Search catalogue cards for related topics during Museum Mapping |
+| `search_crate_content` | Discovery | Search crate object content before committing full reads to context |
+| `triage_search_crates` | Any | Search crate themes by keywords |
+| `get_crate_digest` | Bootstrap | Staleness detection and actionable inventory across all crates |
+| `get_triage_crate` | Discovery / Disposition | Load full TRIAGE.json domain object for a named crate - deterministic read before beginning work |
+
+
+**Schema enhancements (still pending):**
 - Cross-theme relationship tracking
 - Automated staleness threshold checking
 
 ---
 
-**Protocol Status:** Active (v2.0)  
+**Protocol Status:** Active (v2.3)  
 **Schema:** tangent.schema.v2.0.json  
-**Next Steps:** Real-world validation, MCP automation implementation  
-**Last Updated:** 2026-02-09
+**Last Updated:** 2026-04-27

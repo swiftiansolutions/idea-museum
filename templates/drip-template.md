@@ -1,19 +1,10 @@
 ---
-title: "DRIP: [Artifact Name]"
-status: "[Pending | In Progress | Complete | Superseded]"
-started: "YYYY-MM-DD"
-operator: "[Name]"
-topic_id: "###"
-artifact_state: "[fragments | incomplete | well-formed | needs-context | damaged]"
+template_id: drip
+card_type: drip
+template_version: 1.0.0
 ---
 
-# DRIP-[TopicID]: [Topic Title]
-
-**Status:** [Pending | In Progress | Complete | Superseded]  
-**Operator:** [Name]  
-**Started:** YYYY-MM-DD  
-**Topic ID:** ### *(Assigned when DRIP created - see index for next available)*  
-**Artifact State:** [fragments | incomplete | well-formed | needs-context | damaged]
+# DRIP-[{{topic_id}}]: {{title}}
 
 ---
 
@@ -554,6 +545,6 @@ When DRIP is created, add entry to `/docs/drips/drips-index.md` following index 
 
 ---
 
-**Template Version:** 2.0 (Museum Language)  
+**Template Version:** {{template_version}}
 **Aligned With:** Idea Museum Protocol v2.0, Museum Conceptual Model v2.0  
 **Breaking Change:** Complete redesign from v1.x for universal artifact unpacking
