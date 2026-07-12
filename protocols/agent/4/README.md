@@ -22,6 +22,10 @@ pwsh protocols/protocol-author/tools/package_agent_bundles.ps1 -Check    # verif
 pwsh protocols/protocol-author/tools/package_agent_bundles.ps1 -Surface codex -DiffAgainst <path>   # diff a surface vs an external tree
 ```
 
+## Versioning
+
+The bundle carries a single semver in `canonical/VERSION`, embedded in the manifest as `bundleVersion`. Bundle MAJOR mirrors the protocol suite MAJOR and the distribution directory name; MINOR bumps on any canonical content change; PATCH on packaging-only changes. Bumping `VERSION` is an authored, operator-reviewed act — do it alongside the canonical edit it describes, then regenerate. (Documents inside the bundle keep their own MAJOR.MINOR per Decision-042a; the two schemes are deliberately distinct.)
+
 ## Promotion
 
-Promotion is operator-executed (structural gate of the two-gate governance model): copy the relevant `<surface>/` directory contents to the distribution point (working copy: `C:\git\DivergentDecisionsAgent`), and install/update skills in tools that require UI installation (Cowork: Settings > Capabilities). The behavioural gate is real-session evidence per the Topic 049 evaluation series. The packaging script never promotes.
+Promotion is operator-executed (structural gate of the two-gate governance model): push the regenerated tree to the distribution point — `protocols/agent/{MAJOR}/` in the public canonical repository `github.com/swiftiansolutions/idea-museum` — and install/update skills in tools that require UI installation (Cowork: Settings > Capabilities). The Launcher syncs local deployments by fetching `bundle-manifest.json` from the distribution point, comparing `bundleVersion`, and copying files whose hashes changed. `C:\git\DivergentDecisionsAgent` is only a local working copy. The behavioural gate is real-session evidence per the Topic 049 evaluation series. The packaging script never promotes.

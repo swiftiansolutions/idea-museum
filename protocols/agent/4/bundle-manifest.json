@@ -1,6 +1,7 @@
 {
-  "generatedUtc": "2026-07-12T14:17:04Z",
-  "scriptVersion": "1.0",
+  "generatedUtc": "2026-07-12T16:22:06Z",
+  "scriptVersion": "1.1",
+  "bundleVersion": "4.0.0",
   "protocolMajor": 4,
   "canonical": [
     {
@@ -98,6 +99,10 @@
     {
       "path": "skills/idea-museum-qa/SKILL.md",
       "sha256": "65fd1f29d364843ac466ebbfd6b2e48d9a7bb556054675c582f35284565e121a"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "e1d49c569ae09b2ede16e2d83820a3809b35eb6c44c13ba9b5330598d6b8f43c"
     }
   ],
   "codex": [
