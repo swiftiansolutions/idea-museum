@@ -1,1 +1,12 @@
-{ "formatVersion": 1, "releases": [ { "version": "5.0.0", "path": "5" } ] }
+{
+  "formatVersion": 1,
+  "releases": [
+    {
+      "version": "5.1.0",
+      "path": "5.1.0",
+      "museum": {
+        "minimum": "1.7.1"
+      }
+    }
+  ]
+}

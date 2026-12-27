@@ -1,0 +1,404 @@
+{
+  "generatedUtc": "2026-12-27T21:35:50Z",
+  "scriptVersion": "1.5",
+  "bundleVersion": "5.1.0",
+  "protocolMajor": 5,
+  "canonical": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "635ba65a83fb02aee477157c74095f49d97ac173e431f76d0a035467a411883b"
+    },
+    {
+      "path": "reachless/bootstrap.md",
+      "sha256": "6a9204f3653d7d7a174d7294c80a4869c4a0bd8c411328f01f3e9675fe80ab8e"
+    },
+    {
+      "path": "reachless/idea-museum-critical-friend.md",
+      "sha256": "7a2a5799da8aa34cb5948afccbe5d46d66fdefb67ee0f3d6b18d4cd8488e18d0"
+    },
+    {
+      "path": "reachless/idea-museum-idea-partner.md",
+      "sha256": "756da376c176467071f1b22e501a839d1532f657f3d135d7b97735dbcfed81a4"
+    },
+    {
+      "path": "reachless/README.md",
+      "sha256": "63a2978e9f645adc5b1cc5f62df6e4021d04a4c9a04be9f04c42ca5a5c56bacf"
+    },
+    {
+      "path": "reachless/role-manifest.md",
+      "sha256": "cd3f5789c5c0af4c5a4eda3299fe470f3fb1fefe8c2deb8ef154bf8130ddd0f1"
+    },
+    {
+      "path": "reachless/skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "fdb6b6854a6dc1f6b4a026f8f544cd02deb176de54ca29931d0b4a943f1b9948"
+    },
+    {
+      "path": "reachless/skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "6f2064efa8780d46b7a3ae08ffe770d2f8966009e59d03f383d91ad6abe9385f"
+    },
+    {
+      "path": "reachless/surface-adapter.md",
+      "sha256": "20c4da3f3427ad36637b9b69bf850688df206891f852247941620e28e1fdf153"
+    },
+    {
+      "path": "skills/idea-museum-auditor/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-auditor/SKILL.md",
+      "sha256": "1b74f2e42297534aa0c16aabdf26d03d1a5a3c605611b33b6c1227be71f8b096"
+    },
+    {
+      "path": "skills/idea-museum-critical-friend/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "782d36a81ad9b2d0de1dc6e6265f955ee55619e0a035c24f07aca7ad25caea50"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/card-creation.md",
+      "sha256": "a2b02b39c506bb36bbe60c3e7e0446c5859ce432ba9c33c34d0334908cf0c1e7"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/card-editing.md",
+      "sha256": "46add4971414d1af059dfc02bc7791ed5eb7343d33ba20af27baa47af9899038"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/crate-unpacking.md",
+      "sha256": "b3449659a3435e34cfc977eb477865efa67993faac9809d54120d12f155be1eb"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/delivery-request.md",
+      "sha256": "5ae6d90c676cfc86507cb7d0b2a5728be9ceacf6464499f4351d4d11dcab1328"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/delivery-return.md",
+      "sha256": "b64177d357d125dc02830f705f31c93fc96160f506040f8bb4bbf5fd0ddbb083"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/tangent-handling.md",
+      "sha256": "a54908305689fbe0f9f9d092b7c271a68ce4e750c5e76621ecadb3982f6a6b95"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/topic-creation.md",
+      "sha256": "7915ada670556db4a94981b7813c26916d9f6feb9e1c2180806c63b96233813e"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-curator/SKILL.md",
+      "sha256": "9c81a0b56f204e57f3628043f101488f621a43f7ec646af5ff0186e4398cb521"
+    },
+    {
+      "path": "skills/idea-museum-expert/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-expert/SKILL.md",
+      "sha256": "bff9d263c767e2c6a17391f4eda51e0e01a8e1cd660ca7c6fac7e86144f86a29"
+    },
+    {
+      "path": "skills/idea-museum-idea-partner/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "14422dd00f848e6bdf4709d4373fbd30b75c21d720244d6154afc1d38d0a8a5c"
+    },
+    {
+      "path": "skills/idea-museum-qa/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-qa/SKILL.md",
+      "sha256": "c9a3bd882bd1042204933ee08fd32f5e18a22ca8cf7c30951cdd71988a01ed42"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "c0eacacd7e27bbf341d21e7e0e2997a363840a210d8e358d4babaebd765b5bfd"
+    }
+  ],
+  "codex": [
+    {
+      "path": ".agents/skills/idea-museum-auditor/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-auditor/SKILL.md",
+      "sha256": "1b74f2e42297534aa0c16aabdf26d03d1a5a3c605611b33b6c1227be71f8b096"
+    },
+    {
+      "path": ".agents/skills/idea-museum-critical-friend/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "782d36a81ad9b2d0de1dc6e6265f955ee55619e0a035c24f07aca7ad25caea50"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/card-creation.md",
+      "sha256": "a2b02b39c506bb36bbe60c3e7e0446c5859ce432ba9c33c34d0334908cf0c1e7"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/card-editing.md",
+      "sha256": "46add4971414d1af059dfc02bc7791ed5eb7343d33ba20af27baa47af9899038"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/crate-unpacking.md",
+      "sha256": "b3449659a3435e34cfc977eb477865efa67993faac9809d54120d12f155be1eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/delivery-request.md",
+      "sha256": "5ae6d90c676cfc86507cb7d0b2a5728be9ceacf6464499f4351d4d11dcab1328"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/delivery-return.md",
+      "sha256": "b64177d357d125dc02830f705f31c93fc96160f506040f8bb4bbf5fd0ddbb083"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/tangent-handling.md",
+      "sha256": "a54908305689fbe0f9f9d092b7c271a68ce4e750c5e76621ecadb3982f6a6b95"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/topic-creation.md",
+      "sha256": "7915ada670556db4a94981b7813c26916d9f6feb9e1c2180806c63b96233813e"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-curator/SKILL.md",
+      "sha256": "9c81a0b56f204e57f3628043f101488f621a43f7ec646af5ff0186e4398cb521"
+    },
+    {
+      "path": ".agents/skills/idea-museum-expert/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-expert/SKILL.md",
+      "sha256": "bff9d263c767e2c6a17391f4eda51e0e01a8e1cd660ca7c6fac7e86144f86a29"
+    },
+    {
+      "path": ".agents/skills/idea-museum-idea-partner/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "14422dd00f848e6bdf4709d4373fbd30b75c21d720244d6154afc1d38d0a8a5c"
+    },
+    {
+      "path": ".agents/skills/idea-museum-qa/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".agents/skills/idea-museum-qa/SKILL.md",
+      "sha256": "c9a3bd882bd1042204933ee08fd32f5e18a22ca8cf7c30951cdd71988a01ed42"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "635ba65a83fb02aee477157c74095f49d97ac173e431f76d0a035467a411883b"
+    }
+  ],
+  "claude-code": [
+    {
+      "path": ".claude/skills/idea-museum-auditor/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-auditor/SKILL.md",
+      "sha256": "1b74f2e42297534aa0c16aabdf26d03d1a5a3c605611b33b6c1227be71f8b096"
+    },
+    {
+      "path": ".claude/skills/idea-museum-critical-friend/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "782d36a81ad9b2d0de1dc6e6265f955ee55619e0a035c24f07aca7ad25caea50"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/card-creation.md",
+      "sha256": "a2b02b39c506bb36bbe60c3e7e0446c5859ce432ba9c33c34d0334908cf0c1e7"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/card-editing.md",
+      "sha256": "46add4971414d1af059dfc02bc7791ed5eb7343d33ba20af27baa47af9899038"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/crate-unpacking.md",
+      "sha256": "b3449659a3435e34cfc977eb477865efa67993faac9809d54120d12f155be1eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/delivery-request.md",
+      "sha256": "5ae6d90c676cfc86507cb7d0b2a5728be9ceacf6464499f4351d4d11dcab1328"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/delivery-return.md",
+      "sha256": "b64177d357d125dc02830f705f31c93fc96160f506040f8bb4bbf5fd0ddbb083"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/tangent-handling.md",
+      "sha256": "a54908305689fbe0f9f9d092b7c271a68ce4e750c5e76621ecadb3982f6a6b95"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/topic-creation.md",
+      "sha256": "7915ada670556db4a94981b7813c26916d9f6feb9e1c2180806c63b96233813e"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-curator/SKILL.md",
+      "sha256": "9c81a0b56f204e57f3628043f101488f621a43f7ec646af5ff0186e4398cb521"
+    },
+    {
+      "path": ".claude/skills/idea-museum-expert/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-expert/SKILL.md",
+      "sha256": "bff9d263c767e2c6a17391f4eda51e0e01a8e1cd660ca7c6fac7e86144f86a29"
+    },
+    {
+      "path": ".claude/skills/idea-museum-idea-partner/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "14422dd00f848e6bdf4709d4373fbd30b75c21d720244d6154afc1d38d0a8a5c"
+    },
+    {
+      "path": ".claude/skills/idea-museum-qa/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": ".claude/skills/idea-museum-qa/SKILL.md",
+      "sha256": "c9a3bd882bd1042204933ee08fd32f5e18a22ca8cf7c30951cdd71988a01ed42"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "635ba65a83fb02aee477157c74095f49d97ac173e431f76d0a035467a411883b"
+    }
+  ],
+  "cowork": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "635ba65a83fb02aee477157c74095f49d97ac173e431f76d0a035467a411883b"
+    },
+    {
+      "path": "skills/idea-museum-auditor/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-auditor/SKILL.md",
+      "sha256": "1b74f2e42297534aa0c16aabdf26d03d1a5a3c605611b33b6c1227be71f8b096"
+    },
+    {
+      "path": "skills/idea-museum-critical-friend/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "782d36a81ad9b2d0de1dc6e6265f955ee55619e0a035c24f07aca7ad25caea50"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/card-creation.md",
+      "sha256": "a2b02b39c506bb36bbe60c3e7e0446c5859ce432ba9c33c34d0334908cf0c1e7"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/card-editing.md",
+      "sha256": "46add4971414d1af059dfc02bc7791ed5eb7343d33ba20af27baa47af9899038"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/crate-unpacking.md",
+      "sha256": "b3449659a3435e34cfc977eb477865efa67993faac9809d54120d12f155be1eb"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/delivery-request.md",
+      "sha256": "5ae6d90c676cfc86507cb7d0b2a5728be9ceacf6464499f4351d4d11dcab1328"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/delivery-return.md",
+      "sha256": "b64177d357d125dc02830f705f31c93fc96160f506040f8bb4bbf5fd0ddbb083"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/tangent-handling.md",
+      "sha256": "a54908305689fbe0f9f9d092b7c271a68ce4e750c5e76621ecadb3982f6a6b95"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/topic-creation.md",
+      "sha256": "7915ada670556db4a94981b7813c26916d9f6feb9e1c2180806c63b96233813e"
+    },
+    {
+      "path": "skills/idea-museum-curator/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-curator/SKILL.md",
+      "sha256": "9c81a0b56f204e57f3628043f101488f621a43f7ec646af5ff0186e4398cb521"
+    },
+    {
+      "path": "skills/idea-museum-expert/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-expert/SKILL.md",
+      "sha256": "bff9d263c767e2c6a17391f4eda51e0e01a8e1cd660ca7c6fac7e86144f86a29"
+    },
+    {
+      "path": "skills/idea-museum-idea-partner/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "14422dd00f848e6bdf4709d4373fbd30b75c21d720244d6154afc1d38d0a8a5c"
+    },
+    {
+      "path": "skills/idea-museum-qa/references/tutor.md",
+      "sha256": "dd386a3984e35ed7a6e43499a846d49544096a6b8102856dd56aeba392a8d4eb"
+    },
+    {
+      "path": "skills/idea-museum-qa/SKILL.md",
+      "sha256": "c9a3bd882bd1042204933ee08fd32f5e18a22ca8cf7c30951cdd71988a01ed42"
+    }
+  ],
+  "chatgpt-chat": [
+    {
+      "path": "bootstrap.md",
+      "sha256": "6a9204f3653d7d7a174d7294c80a4869c4a0bd8c411328f01f3e9675fe80ab8e"
+    },
+    {
+      "path": "idea-museum-critical-friend.md",
+      "sha256": "7a2a5799da8aa34cb5948afccbe5d46d66fdefb67ee0f3d6b18d4cd8488e18d0"
+    },
+    {
+      "path": "idea-museum-idea-partner.md",
+      "sha256": "756da376c176467071f1b22e501a839d1532f657f3d135d7b97735dbcfed81a4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "63a2978e9f645adc5b1cc5f62df6e4021d04a4c9a04be9f04c42ca5a5c56bacf"
+    },
+    {
+      "path": "role-manifest.md",
+      "sha256": "cd3f5789c5c0af4c5a4eda3299fe470f3fb1fefe8c2deb8ef154bf8130ddd0f1"
+    },
+    {
+      "path": "skills/idea-museum-critical-friend/SKILL.md",
+      "sha256": "fdb6b6854a6dc1f6b4a026f8f544cd02deb176de54ca29931d0b4a943f1b9948"
+    },
+    {
+      "path": "skills/idea-museum-idea-partner/SKILL.md",
+      "sha256": "6f2064efa8780d46b7a3ae08ffe770d2f8966009e59d03f383d91ad6abe9385f"
+    },
+    {
+      "path": "surface-adapter.md",
+      "sha256": "20c4da3f3427ad36637b9b69bf850688df206891f852247941620e28e1fdf153"
+    }
+  ]
+}
